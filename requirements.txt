@@ -1,0 +1,15 @@
+# Inferred from source imports; versions not yet validated in a clean environment.
+numpy
+pandas
+scipy
+xarray
+netCDF4
+h5netcdf
+h5py
+matplotlib
+statsmodels
+pymannkendall
+earthaccess
+cdsapi>=0.7.7
+Pillow
+ipython
