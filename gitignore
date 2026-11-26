@@ -1,0 +1,11 @@
+.env
+.env.*
+.netrc
+.cdsapirc
+**/.netrc
+**/.cdsapirc
+**/.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.part
