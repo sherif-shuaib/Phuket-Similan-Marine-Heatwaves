@@ -1,0 +1,29 @@
+table,column,comparison_type,rows_compared,missingness_match,mismatched_rows,maximum_absolute_difference,mean_absolute_difference,passed,alternative_baseline
+B2_Fixed_Event_Properties,coverage_threshold_pct,Numerical,261,True,0,0.0,0.0,True,B2
+B2_Fixed_Event_Properties,corridor_event_id,Numerical,261,True,0,0.0,0.0,True,B2
+B2_Fixed_Event_Properties,start_date,Exact categorical/date/Boolean,261,True,0,,,True,B2
+B2_Fixed_Event_Properties,end_date,Exact categorical/date/Boolean,261,True,0,,,True,B2
+B2_Fixed_Event_Properties,peak_date,Exact categorical/date/Boolean,261,True,0,,,True,B2
+B2_Fixed_Event_Properties,duration_days,Numerical,261,True,0,0.0,0.0,True,B2
+B2_Fixed_Event_Properties,maximum_intensity_degC,Numerical,261,True,0,0.0,0.0,True,B2
+B2_Fixed_Event_Properties,cumulative_intensity_degC_days,Numerical,261,True,0,0.0,0.0,True,B2
+B2_Fixed_Event_Properties,maximum_category_name,Exact categorical/date/Boolean,261,True,0,,,True,B2
+B2_Fixed_Event_Properties,response_window_end,Exact categorical/date/Boolean,261,True,0,,,True,B2
+B2_Fixed_Event_Properties,window_truncated_by_next_event,Exact categorical/date/Boolean,261,True,0,,,True,B2
+B2_Fixed_Event_Properties,usable_event_composites,Numerical,261,True,0,0.0,0.0,True,B2
+B2_Fixed_Event_Properties,usable_window_composites,Numerical,261,True,0,0.0,0.0,True,B2
+B2_Fixed_Event_Properties,indicator_eligible,Exact categorical/date/Boolean,261,True,0,,,True,B2
+B3_Fixed_Event_Properties,coverage_threshold_pct,Numerical,261,True,0,0.0,0.0,True,B3
+B3_Fixed_Event_Properties,corridor_event_id,Numerical,261,True,0,0.0,0.0,True,B3
+B3_Fixed_Event_Properties,start_date,Exact categorical/date/Boolean,261,True,0,,,True,B3
+B3_Fixed_Event_Properties,end_date,Exact categorical/date/Boolean,261,True,0,,,True,B3
+B3_Fixed_Event_Properties,peak_date,Exact categorical/date/Boolean,261,True,0,,,True,B3
+B3_Fixed_Event_Properties,duration_days,Numerical,261,True,0,0.0,0.0,True,B3
+B3_Fixed_Event_Properties,maximum_intensity_degC,Numerical,261,True,0,0.0,0.0,True,B3
+B3_Fixed_Event_Properties,cumulative_intensity_degC_days,Numerical,261,True,0,0.0,0.0,True,B3
+B3_Fixed_Event_Properties,maximum_category_name,Exact categorical/date/Boolean,261,True,0,,,True,B3
+B3_Fixed_Event_Properties,response_window_end,Exact categorical/date/Boolean,261,True,0,,,True,B3
+B3_Fixed_Event_Properties,window_truncated_by_next_event,Exact categorical/date/Boolean,261,True,0,,,True,B3
+B3_Fixed_Event_Properties,usable_event_composites,Numerical,261,True,0,0.0,0.0,True,B3
+B3_Fixed_Event_Properties,usable_window_composites,Numerical,261,True,0,0.0,0.0,True,B3
+B3_Fixed_Event_Properties,indicator_eligible,Exact categorical/date/Boolean,261,True,0,,,True,B3

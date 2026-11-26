@@ -1,0 +1,67 @@
+table,column,comparison_type,rows_compared,missingness_match,mismatched_rows,maximum_absolute_difference,mean_absolute_difference,passed
+Primary_50pct,corridor_event_id,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,start_date,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,end_date,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,peak_date,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,duration_days,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,maximum_intensity_degC,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,cumulative_intensity_degC_days,Numerical,87,True,0,3.552713678800501e-15,8.167157882300002e-17,True
+Primary_50pct,maximum_category_name,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,coverage_threshold_pct,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,response_window_end,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,window_truncated_by_next_event,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,usable_event_composites,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,usable_window_composites,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,indicator_eligible,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,chlorophyll_retention_ratio,Numerical,87,True,0,1.1102230246251565e-16,1.1102230246251566e-17,True
+Primary_50pct,maximum_suppression_pct,Numerical,87,True,0,7.105427357601002e-15,4.567774729886358e-16,True
+Primary_50pct,cumulative_deficit_baseline_relative_days,Numerical,87,True,0,8.881784197001252e-16,5.789020056974031e-17,True
+Primary_50pct,signed_cumulative_response_baseline_relative_days,Numerical,87,True,0,3.552713678800501e-15,7.30566401025661e-17,True
+Primary_50pct,response_direction,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,response_date,Exact categorical/date/Boolean,87,True,0,,,True
+Primary_50pct,response_lag_days,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,post_event_overshoot_pct,Numerical,87,True,0,2.842170943040401e-14,6.4657875013681e-16,True
+Primary_50pct,sustained_recovery_time_days,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,incomplete_recovery,Numerical,87,True,0,0.0,0.0,True
+Primary_50pct,recovery_status,Exact categorical/date/Boolean,87,True,0,,,True
+All_Coverage_Thresholds,corridor_event_id,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,start_date,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,end_date,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,peak_date,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,duration_days,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,maximum_intensity_degC,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,cumulative_intensity_degC_days,Numerical,261,True,0,3.552713678800501e-15,8.167157882300002e-17,True
+All_Coverage_Thresholds,maximum_category_name,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,coverage_threshold_pct,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,response_window_end,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,window_truncated_by_next_event,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,usable_event_composites,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,usable_window_composites,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,indicator_eligible,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,chlorophyll_retention_ratio,Numerical,261,True,0,1.1102230246251565e-16,1.0992307174506501e-17,True
+All_Coverage_Thresholds,maximum_suppression_pct,Numerical,261,True,0,7.105427357601002e-15,4.509594018341292e-16,True
+All_Coverage_Thresholds,cumulative_deficit_baseline_relative_days,Numerical,261,True,0,1.7763568394002505e-15,6.279355473436838e-17,True
+All_Coverage_Thresholds,signed_cumulative_response_baseline_relative_days,Numerical,261,True,0,3.552713678800501e-15,1.144230474946286e-16,True
+All_Coverage_Thresholds,response_direction,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,response_date,Exact categorical/date/Boolean,261,True,0,,,True
+All_Coverage_Thresholds,response_lag_days,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,post_event_overshoot_pct,Numerical,261,True,0,2.842170943040401e-14,6.397733606851183e-16,True
+All_Coverage_Thresholds,sustained_recovery_time_days,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,incomplete_recovery,Numerical,261,True,0,0.0,0.0,True
+All_Coverage_Thresholds,recovery_status,Exact categorical/date/Boolean,261,True,0,,,True
+Indicator_Summary,coverage_threshold_pct,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,total_events,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,eligible_events,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,eligible_events_pct,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,suppression_events,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,enhancement_events,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,mixed_events,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,median_retention_ratio,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,median_maximum_suppression_pct,Numerical,3,True,0,1.7763568394002505e-15,5.921189464667501e-16,True
+Indicator_Summary,median_cumulative_deficit_days,Numerical,3,True,0,2.220446049250313e-16,1.4802973661668753e-16,True
+Indicator_Summary,median_signed_cumulative_response_days,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,median_response_lag_days,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,recovered_events,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,median_recovery_time_days,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,incomplete_recovery_events,Numerical,3,True,0,0.0,0.0,True
+Indicator_Summary,right_censored_events,Numerical,3,True,0,0.0,0.0,True

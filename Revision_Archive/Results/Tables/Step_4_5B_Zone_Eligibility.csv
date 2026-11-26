@@ -1,0 +1,10 @@
+threshold_pct,zone,n_eligible,n_corridor_eligible
+25,Deep (>200 m),75,70
+25,Shallow (<=50 m),74,70
+25,Shelf (>50-200 m),79,70
+50,Deep (>200 m),67,70
+50,Shallow (<=50 m),59,70
+50,Shelf (>50-200 m),70,70
+75,Deep (>200 m),58,70
+75,Shallow (<=50 m),44,70
+75,Shelf (>50-200 m),59,70

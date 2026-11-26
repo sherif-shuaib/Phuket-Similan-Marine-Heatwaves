@@ -1,0 +1,11 @@
+sequence,gap_group,n_pairs,both_eligible,pairs_sharing_composites,cross_year_pairs
+all_catalogue,all,86,58,43,20
+all_catalogue,le_14,29,22,24,0
+all_catalogue,le_30,44,31,32,2
+all_catalogue,le_60,57,43,43,3
+all_catalogue,gt_60,29,15,0,17
+eligible_sequence,all,69,69,38,19
+eligible_sequence,le_14,22,22,21,0
+eligible_sequence,le_30,32,32,27,2
+eligible_sequence,le_60,46,46,38,3
+eligible_sequence,gt_60,23,23,0,16

@@ -1,0 +1,7 @@
+alternative_baseline,coverage_threshold_pct,eligible_event_pairs,documented_recovery_both,documented_recovery_B1_only,documented_recovery_alternative_only,no_documented_recovery_either,recovery_classification_agreement_pct,exact_recovery_status_changes,median_paired_recovery_time_difference_days,median_absolute_recovery_time_difference_days
+B2,25.0,78,35,6,2,35,89.74358974358975,8,0.0,0.0
+B3,25.0,78,41,0,0,37,100.0,0,0.0,0.0
+B2,50.0,70,28,4,1,37,92.85714285714286,5,0.0,0.0
+B3,50.0,70,32,0,0,38,100.0,0,0.0,0.0
+B2,75.0,54,19,2,1,32,94.44444444444444,3,0.0,0.0
+B3,75.0,54,21,0,0,33,100.0,0,0.0,0.0

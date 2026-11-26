@@ -1,0 +1,4 @@
+baseline,finite_cell_anomalies,finite_corridor_ratios,identical_cell_anomaly_mask,identical_spatial_weight_mask,identical_spatial_weight_denominator,identical_corridor_missingness
+B1,156337,961,True,True,True,True
+B2,156337,961,True,True,True,True
+B3,156337,961,True,True,True,True

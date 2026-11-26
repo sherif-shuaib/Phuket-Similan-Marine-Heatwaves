@@ -1,0 +1,5 @@
+scheme,all_clusters,eligible_clusters,singleton_eligible_clusters,max_eligible_cluster_size,median_eligible_cluster_size,largest_cluster_fraction
+calendar_year,21,20,5,10,3.0,0.14285714285714285
+gap_cluster_14,58,48,35,6,1.0,0.08571428571428572
+gap_cluster_30,43,36,22,10,1.0,0.14285714285714285
+gap_cluster_60,30,24,10,15,2.0,0.21428571428571427

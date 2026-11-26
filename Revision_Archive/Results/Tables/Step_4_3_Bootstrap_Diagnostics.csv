@@ -1,0 +1,5 @@
+scheme,n_clusters,max_cluster_size,min_resample_n,median_resample_n,max_resample_n,min_valid,seed
+gap_cluster_60,24,15,31,68.0,144,9999,432026
+gap_cluster_30,36,10,42,69.0,120,9999,432027
+calendar_year,20,10,35,69.0,118,9999,432028
+individual_event,70,1,70,70.0,70,9999,432029

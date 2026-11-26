@@ -1,0 +1,27 @@
+alternative,coverage_pct,B1_status,alternative_status,n
+B2,25,Not recovered before next MHW,Not recovered before next MHW,37
+B2,25,Not recovered before next MHW,Recovered,1
+B2,25,Not recovered within 60 days,Not recovered within 60 days,4
+B2,25,Recovered,Not recovered before next MHW,2
+B2,25,Recovered,Not recovered within 60 days,2
+B2,25,Recovered,Recovered,32
+B3,25,Not recovered before next MHW,Not recovered before next MHW,38
+B3,25,Not recovered within 60 days,Not recovered within 60 days,4
+B3,25,Recovered,Recovered,36
+B2,50,Not recovered before next MHW,Not recovered before next MHW,35
+B2,50,Not recovered within 60 days,Not recovered within 60 days,7
+B2,50,Recovered,Not recovered before next MHW,2
+B2,50,Recovered,Not recovered within 60 days,1
+B2,50,Recovered,Recovered,25
+B3,50,Not recovered before next MHW,Not recovered before next MHW,35
+B3,50,Not recovered within 60 days,Not recovered within 60 days,7
+B3,50,Recovered,Recovered,28
+B2,75,Not recovered before next MHW,Not recovered before next MHW,28
+B2,75,Not recovered within 60 days,Not recovered within 60 days,5
+B2,75,Not recovered within 60 days,Recovered,1
+B2,75,Recovered,Not recovered before next MHW,1
+B2,75,Recovered,Not recovered within 60 days,1
+B2,75,Recovered,Recovered,18
+B3,75,Not recovered before next MHW,Not recovered before next MHW,28
+B3,75,Not recovered within 60 days,Not recovered within 60 days,6
+B3,75,Recovered,Recovered,20

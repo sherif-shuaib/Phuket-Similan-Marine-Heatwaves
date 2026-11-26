@@ -1,0 +1,7 @@
+alternative_baseline,coverage_threshold_pct,eligible_event_pairs,unchanged_response_classification,changed_response_classification,classification_agreement_pct
+B2,25.0,78,71,7,91.02564102564102
+B3,25.0,78,78,0,100.0
+B2,50.0,70,64,6,91.42857142857143
+B3,50.0,70,69,1,98.57142857142857
+B2,75.0,54,49,5,90.74074074074075
+B3,75.0,54,54,0,100.0

@@ -1,0 +1,10 @@
+threshold_pct,zone_a,zone_b,n_pairs,opposite_signed_responses,a_positive_b_negative,a_negative_b_positive
+25,Shallow (<=50 m),Shelf (>50-200 m),69,14,11,3
+25,Shallow (<=50 m),Deep (>200 m),67,26,16,10
+25,Shelf (>50-200 m),Deep (>200 m),68,18,8,10
+50,Shallow (<=50 m),Shelf (>50-200 m),57,12,10,2
+50,Shallow (<=50 m),Deep (>200 m),55,22,14,8
+50,Shelf (>50-200 m),Deep (>200 m),64,16,7,9
+75,Shallow (<=50 m),Shelf (>50-200 m),39,11,9,2
+75,Shallow (<=50 m),Deep (>200 m),39,13,7,6
+75,Shelf (>50-200 m),Deep (>200 m),55,9,3,6

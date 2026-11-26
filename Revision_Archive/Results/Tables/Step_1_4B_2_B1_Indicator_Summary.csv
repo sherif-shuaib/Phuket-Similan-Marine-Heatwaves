@@ -1,0 +1,4 @@
+coverage_threshold_pct,total_events,eligible_events,eligible_events_pct,suppression_events,enhancement_events,mixed_events,median_retention_ratio,median_maximum_suppression_pct,median_cumulative_deficit_days,median_signed_cumulative_response_days,median_response_lag_days,recovered_events,median_recovery_time_days,incomplete_recovery_events,right_censored_events
+25.0,87,78,89.65517241379311,32,39,7,0.8387815205807716,16.12184794192284,1.9958277926370536,0.5866267741833541,12.0,41,14.0,37,0
+50.0,87,70,80.45977011494253,29,34,7,0.8413718204000744,15.862817959992565,1.9379747893845667,0.6577637518624389,13.0,32,13.5,38,0
+75.0,87,54,62.06896551724138,22,25,7,0.8464101754647754,15.358982453522463,1.8107023557172206,0.2718690078131645,11.0,21,13.0,33,0

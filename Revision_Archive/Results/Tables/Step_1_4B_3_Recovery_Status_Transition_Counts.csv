@@ -1,0 +1,28 @@
+alternative_baseline,coverage_threshold_pct,B1_recovery_status,alternative_recovery_status,event_count
+B2,25.0,Not recovered before next MHW,Not recovered before next MHW,31
+B2,25.0,Not recovered before next MHW,Recovered,2
+B2,25.0,Not recovered within 60 days,Not recovered within 60 days,4
+B2,25.0,Recovered,Not recovered before next MHW,4
+B2,25.0,Recovered,Not recovered within 60 days,2
+B2,25.0,Recovered,Recovered,35
+B2,50.0,Not recovered before next MHW,Not recovered before next MHW,30
+B2,50.0,Not recovered before next MHW,Recovered,1
+B2,50.0,Not recovered within 60 days,Not recovered within 60 days,7
+B2,50.0,Recovered,Not recovered before next MHW,3
+B2,50.0,Recovered,Not recovered within 60 days,1
+B2,50.0,Recovered,Recovered,28
+B2,75.0,Not recovered before next MHW,Not recovered before next MHW,27
+B2,75.0,Not recovered within 60 days,Not recovered within 60 days,5
+B2,75.0,Not recovered within 60 days,Recovered,1
+B2,75.0,Recovered,Not recovered before next MHW,1
+B2,75.0,Recovered,Not recovered within 60 days,1
+B2,75.0,Recovered,Recovered,19
+B3,25.0,Not recovered before next MHW,Not recovered before next MHW,33
+B3,25.0,Not recovered within 60 days,Not recovered within 60 days,4
+B3,25.0,Recovered,Recovered,41
+B3,50.0,Not recovered before next MHW,Not recovered before next MHW,31
+B3,50.0,Not recovered within 60 days,Not recovered within 60 days,7
+B3,50.0,Recovered,Recovered,32
+B3,75.0,Not recovered before next MHW,Not recovered before next MHW,27
+B3,75.0,Not recovered within 60 days,Not recovered within 60 days,6
+B3,75.0,Recovered,Recovered,21

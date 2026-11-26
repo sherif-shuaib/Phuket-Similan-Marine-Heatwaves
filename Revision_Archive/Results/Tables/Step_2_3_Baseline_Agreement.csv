@@ -1,0 +1,7 @@
+alternative,coverage_pct,n,status_agreement,binary_agreement,both,B1_only,alternative_only,neither,median_signed_days,median_absolute_days,q90_absolute_days,max_absolute_days
+B2,25,78,73,73,32,4,1,41,0.0,0.0,23.200000000000017,48.0
+B3,25,78,78,78,36,0,0,42,0.0,0.0,0.0,0.0
+B2,50,70,67,67,25,3,0,42,0.0,0.0,27.000000000000007,48.0
+B3,50,70,70,70,28,0,0,42,0.0,0.0,0.0,0.0
+B2,75,54,51,51,18,2,1,33,0.0,0.0,28.80000000000001,48.0
+B3,75,54,54,54,20,0,0,34,0.0,0.0,0.0,0.0
