@@ -1,0 +1,27 @@
+cell_index,cell_number,source_lines,matched_categories,category_count,pattern_count,preview
+19,20,61,Composite-level baseline construction,1,2,"import os | import xarray as xr | input_file = ( | ""/content/drive/MyDrive/Phuket_Similan_Data/"" | ""MODIS_Chlorophyll_test/"""
+26,27,207,Composite-level baseline construction,1,2,import os | import re | import shutil | import hashlib | import tempfile
+29,30,54,Composite-level baseline construction,1,2,"import os | import numpy as np | import xarray as xr | file_2003 = ( | ""/content/drive/MyDrive/Phuket_Similan_Data/"""
+30,31,41,Composite-level baseline construction,1,2,"import xarray as xr | file_2003 = ( | ""/content/drive/MyDrive/Phuket_Similan_Data/"" | ""MODIS_Chlorophyll_2003_2025/"" | ""chlorophyll_phuket_similan_2003.nc"""
+66,67,51,Composite-level baseline construction,1,1,import pandas as pd | import re | available_2025 = [] | for granule in archive_by_year[2025]: | name = granule_name(granule)
+69,70,342,Composite-level baseline construction,1,2,import re | import shutil | import tempfile | import time | import warnings
+71,72,118,Composite-level baseline construction,1,2,"import numpy as np | import pandas as pd | import xarray as xr | test_file = ( | ""/content/drive/MyDrive/Phuket_Similan_Data/"""
+84,85,93,Composite-level baseline construction,1,2,"inventory_rows = [] | for dataset_name, file in consolidated_files.items(): | with xr.open_dataset(file) as ds: | if ( | ""composite_start"" in ds.coords"
+94,95,425,Observation weighting and eligibility; Composite-level baseline construction,2,3,from pathlib import Path | import shutil | import numpy as np | import xarray as xr | modis_file = Path(
+95,96,219,Observation weighting and eligibility; Composite-level baseline construction,2,3,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | harmonized_modis_output = Path(
+96,97,95,Composite-level baseline construction,1,2,"from pathlib import Path | import numpy as np | import xarray as xr | source_modis_file = Path( | ""/content/drive/MyDrive/Phuket_Similan_Data/"""
+104,105,403,Observation weighting and eligibility; Composite-level baseline construction,2,3,from pathlib import Path | import shutil | import numpy as np | import xarray as xr | harmonized_folder = Path(
+105,106,299,Observation weighting and eligibility; Composite-level baseline construction,2,3,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | master_output = Path(
+114,115,555,Composite-level baseline construction,1,1,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # =========================================================
+115,116,637,Composite-level baseline construction,1,1,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # =========================================================
+116,117,924,Composite-level baseline construction,1,1,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # =========================================================
+121,122,559,MHW exclusion,1,1,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # =========================================================
+122,123,865,MHW exclusion,1,1,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # =========================================================
+131,132,766,Harmonic model selection,1,1,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # =========================================================
+133,134,1053,Harmonic model selection,1,1,from pathlib import Path | import textwrap | import numpy as np | import pandas as pd | import xarray as xr
+134,135,770,Baseline fitting; Observation weighting and eligibility; Composite-level baseline construction; Residual seasonality,4,10,from pathlib import Path | import os | import numpy as np | import pandas as pd | import xarray as xr
+135,136,17,Baseline fitting; Harmonic model selection,2,2,"selection_table = pd.read_csv( | ""/content/drive/MyDrive/Phuket_Similan_Data/"" | ""Results/Tables/"" | ""Chlorophyll_Baseline_Harmonic_Selection.csv"" | )"
+136,137,715,Baseline fitting; Harmonic model selection; Observation weighting and eligibility; Composite-level baseline construction,4,14,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # ============================================================
+137,138,1673,Baseline fitting; Harmonic model selection; Observation weighting and eligibility; Composite-level baseline construction; Residual seasonality,5,22,from pathlib import Path | import os | import numpy as np | import pandas as pd | import xarray as xr
+138,139,1454,Baseline fitting; Observation weighting and eligibility; Composite-level baseline construction,3,7,from pathlib import Path | import textwrap | import numpy as np | import pandas as pd | import xarray as xr
+139,140,2912,Baseline fitting; MHW exclusion; Observation weighting and eligibility; Composite-level baseline construction,4,12,from pathlib import Path | import numpy as np | import pandas as pd | import xarray as xr | # ============================================================

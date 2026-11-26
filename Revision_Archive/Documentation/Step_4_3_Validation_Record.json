@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "87 primary events": true,
+    "cluster assignments unique": true,
+    "gap_cluster_30 matches full catalogue": true,
+    "gap_cluster_60 matches full catalogue": true,
+    "calendar year matches archive": true,
+    "boolean eligibility": true,
+    "70 eligible events": true,
+    "complete finite data": true,
+    "38 shared pairs": true,
+    "all shared pairs within primary clusters": true,
+    "32 archived unique tests": true,
+    "archived coefficients reproduced": true,
+    "gap_cluster_60 cluster count": true,
+    "gap_cluster_60 >= 99% valid": true,
+    "gap_cluster_30 cluster count": true,
+    "gap_cluster_30 >= 99% valid": true,
+    "calendar_year cluster count": true,
+    "calendar_year >= 99% valid": true,
+    "individual_event cluster count": true,
+    "individual_event >= 99% valid": true,
+    "128 association rows": true,
+    "768 deletion rows": true,
+    "input hashes unchanged": true
+  },
+  "input_sha256": {
+    "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/Step_8B_Event_Level_Analysis_Dataset.csv": "d97edc11fee875ba77c137dc49be4a9a570eb41fb1d4d338c7829458cefe500d",
+    "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/Table_6_Resilience_Indicator_Associations.csv": "86b2a018c280abe3baed964c3766b21b9b88cc1766665a0541f23020caaccfdd",
+    "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_4_2_Event_Clusters.csv": "51b38fee97d3b2e3526f703d545cb32fb20587b695736a0d5a09b9f5de60a022",
+    "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_4_2_Adjacent_Pairs.csv": "cbec428af3edaaa3e1f71a41ba40b0e3231a56918b70bdb97cde720fff231863"
+  },
+  "replicates": 9999,
+  "seed": 432026,
+  "primary": "gap_cluster_60",
+  "p_method": "two-sided centered bootstrap deviation; plus-one correction",
+  "ci": "percentile",
+  "fdr": "BH separately within each 32-test scheme",
+  "limitations": "approximate inference; assumes exchangeable independent clusters; unequal cluster sizes; no guarantee of independence beyond 60 days; percentile CI and centered test need not agree exactly"
+}

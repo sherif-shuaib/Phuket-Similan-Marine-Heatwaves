@@ -1,0 +1,3176 @@
+CORE SEASONAL BASELINE IMPLEMENTATION AUDIT
+Original notebook: /content/drive/MyDrive/Colab Notebooks/NewCarbon.ipynb
+Cell indices are zero-based.
+
+===========================================================================
+NOTEBOOK CELL INDEX: 134
+===========================================================================
+
+0001: from pathlib import Path
+0002: import os
+0003: 
+0004: import numpy as np
+0005: import pandas as pd
+0006: import xarray as xr
+0007: 
+0008: 
+0009: # ============================================================
+0010: # 1. FILE PATHS
+0011: # ============================================================
+0012: 
+0013: data_root = Path(
+0014:     "/content/drive/MyDrive/Phuket_Similan_Data"
+0015: )
+0016: 
+0017: output_file = (
+0018:     data_root
+0019:     / "Analysis_Data"
+0020:     / "chlorophyll_seasonal_baseline_anomalies_2003_2025.nc"
+0021: )
+0022: 
+0023: cell_diagnostics_file = (
+0024:     data_root
+0025:     / "Results"
+0026:     / "Tables"
+0027:     / "Chlorophyll_Baseline_Cell_Diagnostics.csv"
+0028: )
+0029: 
+0030: temporary_file = output_file.with_name(
+0031:     output_file.stem
+0032:     + "_corrected_tmp.nc"
+0033: )
+0034: 
+0035: if not output_file.exists():
+0036:     raise FileNotFoundError(output_file)
+0037: 
+0038: if not cell_diagnostics_file.exists():
+0039:     raise FileNotFoundError(
+0040:         cell_diagnostics_file
+0041:     )
+0042: 
+0043: 
+0044: # ============================================================
+0045: # 2. LOAD SAVED DATASET
+0046: # ============================================================
+0047: 
+0048: with xr.open_dataset(output_file) as source:
+0049:     corrected_ds = source.load()
+0050: 
+0051: common_mask = (
+0052:     corrected_ds[
+0053:         "common_ocean_mask"
+0054:     ].values.astype(bool)
+0055: )
+0056: 
+0057: residual_sd = (
+0058:     corrected_ds[
+0059:         "baseline_residual_log_sd"
+0060:     ].values
+0061: )
+0062: 
+0063: observation_count = (
+0064:     corrected_ds[
+0065:         "development_observation_count"
+0066:     ].values
+0067: )
+0068: 
+0069: year_count = (
+0070:     corrected_ds[
+0071:         "development_year_count"
+0072:     ].values
+0073: )
+0074: 
+0075: lat = corrected_ds["lat"].values
+0076: lon = corrected_ds["lon"].values
+0077: 
+0078: 
+0079: # ============================================================
+0080: # 3. DEFINE THE ECOLOGICAL ANALYSIS MASK
+0081: # ============================================================
+0082: 
+0083: ecological_analysis_mask = (
+0084:     common_mask
+0085:     &
+0086:     np.isfinite(residual_sd)
+0087:     &
+0088:     (
+0089:         observation_count >= 100
+0090:     )
+0091:     &
+0092:     (
+0093:         year_count >= 10
+0094:     )
+0095: )
+0096: 
+0097: data_insufficient_mask = (
+0098:     common_mask
+0099:     &
+0100:     ~ecological_analysis_mask
+0101: )
+0102: 
+0103: geographic_cells = int(
+0104:     common_mask.sum()
+0105: )
+0106: 
+0107: ecological_cells = int(
+0108:     ecological_analysis_mask.sum()
+0109: )
+0110: 
+0111: excluded_cells = int(
+0112:     data_insufficient_mask.sum()
+0113: )
+0114: 
+0115: print("CHLOROPHYLL ANALYSIS-MASK CORRECTION")
+0116: print("-" * 68)
+0117: print(
+0118:     "Geographic ocean cells:",
+0119:     geographic_cells
+0120: )
+0121: print(
+0122:     "Ecological analysis cells:",
+0123:     ecological_cells
+0124: )
+0125: print(
+0126:     "Data-insufficient cells:",
+0127:     excluded_cells
+0128: )
+0129: 
+0130: if geographic_cells != 251:
+0131:     raise ValueError(
+0132:         "Expected 251 geographic ocean cells."
+0133:     )
+0134: 
+0135: if ecological_cells != 248:
+0136:     raise ValueError(
+0137:         "Expected 248 data-supported ecological cells."
+0138:     )
+0139: 
+0140: if excluded_cells != 3:
+0141:     raise ValueError(
+0142:         "Expected exactly three data-insufficient cells."
+0143:     )
+0144: 
+0145: 
+0146: # ============================================================
+0147: # 4. ADD EXPLICIT ANALYSIS MASKS
+0148: # ============================================================
+0149: 
+0150: corrected_ds[
+0151:     "ecological_analysis_mask"
+0152: ] = (
+0153:     (
+0154:         "lat",
+0155:         "lon"
+0156:     ),
+0157:     ecological_analysis_mask.astype(
+0158:         np.uint8
+0159:     )
+0160: )
+0161: 
+0162: corrected_ds[
+0163:     "data_insufficient_mask"
+0164: ] = (
+0165:     (
+0166:         "lat",
+0167:         "lon"
+0168:     ),
+0169:     data_insufficient_mask.astype(
+0170:         np.uint8
+0171:     )
+0172: )
+0173: 
+0174: corrected_ds[
+0175:     "ecological_analysis_mask"
+0176: ].attrs.update({
+0177:     "long_name":
+0178:         "Cells retained for Chlorophyll-a baseline "
+0179:         "and ecological-response analysis",
+0180: 
+0181:     "definition":
+0182:         "Common ocean cells with at least 100 "
+0183:         "quality-controlled development observations "
+0184:         "representing at least 10 years",
+0185: 
+0186:     "flag_values":
+0187:         "0, 1",
+0188: 
+0189:     "flag_meanings":
+0190:         "excluded retained"
+0191: })
+0192: 
+0193: corrected_ds[
+0194:     "data_insufficient_mask"
+0195: ].attrs.update({
+0196:     "long_name":
+0197:         "Geographic ocean cells excluded because of "
+0198:         "insufficient Chlorophyll-a observations",
+0199: 
+0200:     "flag_values":
+0201:         "0, 1",
+0202: 
+0203:     "flag_meanings":
+0204:         "not_excluded data_insufficient"
+0205: })
+0206: 
+0207: 
+0208: # ============================================================
+0209: # 5. REMOVE THE THREE CELLS FROM ECOLOGICAL VARIABLES
+0210: # ============================================================
+0211: 
+0212: time_varying_analysis_variables = [
+0213:     "chlor_a_observed",
+0214:     "observation_quality_mask",
+0215:     "seasonal_baseline_chlor_a",
+0216:     "seasonal_baseline_lower_95",
+0217:     "seasonal_baseline_upper_95",
+0218:     "seasonal_baseline_log",
+0219:     "seasonal_baseline_log_se",
+0220:     "log_chlorophyll_anomaly",
+0221:     "proportional_chlorophyll_anomaly",
+0222:     "percentage_chlorophyll_anomaly"
+0223: ]
+0224: 
+0225: for variable in time_varying_analysis_variables:
+0226: 
+0227:     values = corrected_ds[
+0228:         variable
+0229:     ].values.copy()
+0230: 
+0231:     if variable == "observation_quality_mask":
+0232: 
+0233:         values[
+0234:             :,
+0235:             data_insufficient_mask
+0236:         ] = 0
+0237: 
+0238:         corrected_ds[
+0239:             variable
+0240:         ].values = values.astype(
+0241:             np.uint8
+0242:         )
+0243: 
+0244:     else:
+0245: 
+0246:         values[
+0247:             :,
+0248:             data_insufficient_mask
+0249:         ] = np.nan
+0250: 
+0251:         corrected_ds[
+0252:             variable
+0253:         ].values = values
+0254: 
+0255: 
+0256: # ============================================================
+0257: # 6. UPDATE DATASET METADATA
+0258: # ============================================================
+0259: 
+0260: excluded_coordinates = []
+0261: 
+0262: for lat_index, lon_index in np.argwhere(
+0263:     data_insufficient_mask
+0264: ):
+0265: 
+0266:     excluded_coordinates.append(
+0267:         {
+0268:             "latitude":
+0269:                 round(
+0270:                     float(
+0271:                         lat[lat_index]
+0272:                     ),
+0273:                     4
+0274:                 ),
+0275: 
+0276:             "longitude":
+0277:                 round(
+0278:                     float(
+0279:                         lon[lon_index]
+0280:                     ),
+0281:                     4
+0282:                 ),
+0283: 
+0284:             "development_observations":
+0285:                 int(
+0286:                     observation_count[
+0287:                         lat_index,
+0288:                         lon_index
+0289:                     ]
+0290:                 ),
+0291: 
+0292:             "development_years":
+0293:                 int(
+0294:                     year_count[
+0295:                         lat_index,
+0296:                         lon_index
+0297:                     ]
+0298:                 )
+0299:         }
+0300:     )
+0301: 
+0302: corrected_ds.attrs.update({
+0303:     "geographic_retained_ocean_cells":
+0304:         geographic_cells,
+0305: 
+0306:     "ecological_analysis_cells":
+0307:         ecological_cells,
+0308: 
+0309:     "data_insufficient_cells":
+0310:         excluded_cells,
+0311: 
+0312:     "ecological_cell_requirement":
+0313:         "At least 100 quality-controlled observations "
+0314:         "representing at least 10 years during 2003-2020",
+0315: 
+0316:     "data_insufficient_cell_coordinates":
+0317:         "; ".join(
+0318:             [
+0319:                 (
+0320:                     f"{item['latitude']} N, "
+0321:                     f"{item['longitude']} E "
+0322:                     f"({item['development_observations']} "
+0323:                     f"observations; "
+0324:                     f"{item['development_years']} years)"
+0325:                 )
+0326:                 for item
+0327:                 in excluded_coordinates
+0328:             ]
+0329:         ),
+0330: 
+0331:     "ecological_exclusion_policy":
+0332:         "Three eastern-boundary cells with only 2-3 "
+0333:         "quality-controlled observations were excluded; "
+0334:         "the valid-overlap threshold was not relaxed",
+0335: 
+0336:     "missing_data_policy":
+0337:         "Missing and low-overlap observations retained as "
+0338:         "missing; no spatial or temporal gap filling applied"
+0339: })
+0340: 
+0341: 
+0342: # ============================================================
+0343: # 7. CORRECT THE CELL-DIAGNOSTIC TABLE
+0344: # ============================================================
+0345: 
+0346: diagnostics = pd.read_csv(
+0347:     cell_diagnostics_file
+0348: )
+0349: 
+0350: diagnostics[
+0351:     "analysis_status"
+0352: ] = "included"
+0353: 
+0354: diagnostics[
+0355:     "exclusion_reason"
+0356: ] = ""
+0357: 
+0358: retained_indices = np.argwhere(
+0359:     common_mask
+0360: )
+0361: 
+0362: cell_id_lookup = {
+0363:     (
+0364:         int(lat_index),
+0365:         int(lon_index)
+0366:     ): cell_id
+0367:     for cell_id, (
+0368:         lat_index,
+0369:         lon_index
+0370:     )
+0371:     in enumerate(
+0372:         retained_indices,
+0373:         start=1
+0374:     )
+0375: }
+0376: 
+0377: excluded_rows = []
+0378: 
+0379: for lat_index, lon_index in np.argwhere(
+0380:     data_insufficient_mask
+0381: ):
+0382: 
+0383:     excluded_rows.append({
+0384:         "cell_id":
+0385:             cell_id_lookup[
+0386:                 (
+0387:                     int(lat_index),
+0388:                     int(lon_index)
+0389:                 )
+0390:             ],
+0391: 
+0392:         "lat_index":
+0393:             int(lat_index),
+0394: 
+0395:         "lon_index":
+0396:             int(lon_index),
+0397: 
+0398:         "latitude":
+0399:             float(
+0400:                 lat[lat_index]
+0401:             ),
+0402: 
+0403:         "longitude":
+0404:             float(
+0405:                 lon[lon_index]
+0406:             ),
+0407: 
+0408:         "development_observations":
+0409:             int(
+0410:                 observation_count[
+0411:                     lat_index,
+0412:                     lon_index
+0413:                 ]
+0414:             ),
+0415: 
+0416:         "development_years":
+0417:             int(
+0418:                 year_count[
+0419:                     lat_index,
+0420:                     lon_index
+0421:                 ]
+0422:             ),
+0423: 
+0424:         "selected_harmonics":
+0425:             int(
+0426:                 corrected_ds.attrs[
+0427:                     "selected_harmonics"
+0428:                 ]
+0429:             ),
+0430: 
+0431:         "number_parameters":
+0432:             (
+0433:                 1
+0434:                 +
+0435:                 2
+0436:                 * int(
+0437:                     corrected_ds.attrs[
+0438:                         "selected_harmonics"
+0439:                     ]
+0440:                 )
+0441:             ),
+0442: 
+0443:         "training_weighted_log_rmse":
+0444:             np.nan,
+0445: 
+0446:         "residual_log_sd":
+0447:             np.nan,
+0448: 
+0449:         "analysis_status":
+0450:             "excluded",
+0451: 
+0452:         "exclusion_reason":
+0453:             "Insufficient development-period "
+0454:             "Chlorophyll-a observations"
+0455:     })
+0456: 
+0457: corrected_diagnostics = pd.concat(
+0458:     [
+0459:         diagnostics,
+0460:         pd.DataFrame(
+0461:             excluded_rows
+0462:         )
+0463:     ],
+0464:     ignore_index=True
+0465: )
+0466: 
+0467: corrected_diagnostics = (
+0468:     corrected_diagnostics
+0469:     .sort_values("cell_id")
+0470:     .reset_index(drop=True)
+0471: )
+0472: 
+0473: if len(corrected_diagnostics) != 251:
+0474:     raise ValueError(
+0475:         "Corrected diagnostic table must contain "
+0476:         "251 rows."
+0477:     )
+0478: 
+0479: corrected_diagnostics.to_csv(
+0480:     cell_diagnostics_file,
+0481:     index=False
+0482: )
+0483: 
+0484: 
+0485: # ============================================================
+0486: # 8. SAVE THE CORRECTED DATASET ATOMICALLY
+0487: # ============================================================
+0488: 
+0489: if temporary_file.exists():
+0490:     temporary_file.unlink()
+0491: 
+0492: encoding = {}
+0493: 
+0494: for variable in corrected_ds.data_vars:
+0495: 
+0496:     if np.issubdtype(
+0497:         corrected_ds[variable].dtype,
+0498:         np.floating
+0499:     ):
+0500:         encoding[variable] = {
+0501:             "zlib": True,
+0502:             "complevel": 4,
+0503:             "shuffle": True
+0504:         }
+0505: 
+0506: corrected_ds.to_netcdf(
+0507:     temporary_file,
+0508:     encoding=encoding
+0509: )
+0510: 
+0511: os.replace(
+0512:     temporary_file,
+0513:     output_file
+0514: )
+0515: 
+0516: print("\nCorrected dataset saved:")
+0517: print(output_file)
+0518: print(
+0519:     "File size:",
+0520:     round(
+0521:         output_file.stat().st_size
+0522:         / (1024**2),
+0523:         2
+0524:     ),
+0525:     "MB"
+0526: )
+0527: 
+0528: 
+0529: # ============================================================
+0530: # 9. FINAL CORRECTED VALIDATION
+0531: # ============================================================
+0532: 
+0533: with xr.open_dataset(output_file) as validation_ds:
+0534: 
+0535:     saved_common_mask = (
+0536:         validation_ds[
+0537:             "common_ocean_mask"
+0538:         ].values.astype(bool)
+0539:     )
+0540: 
+0541:     saved_ecological_mask = (
+0542:         validation_ds[
+0543:             "ecological_analysis_mask"
+0544:         ].values.astype(bool)
+0545:     )
+0546: 
+0547:     saved_exclusion_mask = (
+0548:         validation_ds[
+0549:             "data_insufficient_mask"
+0550:         ].values.astype(bool)
+0551:     )
+0552: 
+0553:     observed = (
+0554:         validation_ds[
+0555:             "chlor_a_observed"
+0556:         ].values
+0557:     )
+0558: 
+0559:     baseline = (
+0560:         validation_ds[
+0561:             "seasonal_baseline_chlor_a"
+0562:         ].values
+0563:     )
+0564: 
+0565:     lower = (
+0566:         validation_ds[
+0567:             "seasonal_baseline_lower_95"
+0568:         ].values
+0569:     )
+0570: 
+0571:     upper = (
+0572:         validation_ds[
+0573:             "seasonal_baseline_upper_95"
+0574:         ].values
+0575:     )
+0576: 
+0577:     anomaly = (
+0578:         validation_ds[
+0579:             "log_chlorophyll_anomaly"
+0580:         ].values
+0581:     )
+0582: 
+0583:     residual_sd_saved = (
+0584:         validation_ds[
+0585:             "baseline_residual_log_sd"
+0586:         ].values
+0587:     )
+0588: 
+0589:     corrected_checks = {
+0590:         "1058_time_records":
+0591:             validation_ds.sizes[
+0592:                 "time"
+0593:             ] == 1058,
+0594: 
+0595:         "251_geographic_cells":
+0596:             int(
+0597:                 saved_common_mask.sum()
+0598:             ) == 251,
+0599: 
+0600:         "248_ecological_cells":
+0601:             int(
+0602:                 saved_ecological_mask.sum()
+0603:             ) == 248,
+0604: 
+0605:         "three_excluded_cells":
+0606:             int(
+0607:                 saved_exclusion_mask.sum()
+0608:             ) == 3,
+0609: 
+0610:         "masks_are_disjoint":
+0611:             not bool(
+0612:                 (
+0613:                     saved_ecological_mask
+0614:                     &
+0615:                     saved_exclusion_mask
+0616:                 ).any()
+0617:             ),
+0618: 
+0619:         "masks_reconstruct_geographic_mask":
+0620:             np.array_equal(
+0621:                 (
+0622:                     saved_ecological_mask
+0623:                     |
+0624:                     saved_exclusion_mask
+0625:                 ),
+0626:                 saved_common_mask
+0627:             ),
+0628: 
+0629:         "all_ecological_cells_fitted":
+0630:             bool(
+0631:                 np.isfinite(
+0632:                     residual_sd_saved[
+0633:                         saved_ecological_mask
+0634:                     ]
+0635:                 ).all()
+0636:             ),
+0637: 
+0638:         "positive_ecological_baseline":
+0639:             bool(
+0640:                 (
+0641:                     baseline[
+0642:                         :,
+0643:                         saved_ecological_mask
+0644:                     ]
+0645:                     > 0
+0646:                 ).all()
+0647:             ),
+0648: 
+0649:         "valid_ecological_confidence_intervals":
+0650:             bool(
+0651:                 (
+0652:                     lower[
+0653:                         :,
+0654:                         saved_ecological_mask
+0655:                     ]
+0656:                     <=
+0657:                     baseline[
+0658:                         :,
+0659:                         saved_ecological_mask
+0660:                     ]
+0661:                 ).all()
+0662:                 and
+0663:                 (
+0664:                     baseline[
+0665:                         :,
+0666:                         saved_ecological_mask
+0667:                     ]
+0668:                     <=
+0669:                     upper[
+0670:                         :,
+0671:                         saved_ecological_mask
+0672:                     ]
+0673:                 ).all()
+0674:             ),
+0675: 
+0676:         "observations_and_anomalies_agree":
+0677:             np.array_equal(
+0678:                 np.isfinite(observed),
+0679:                 np.isfinite(anomaly)
+0680:             ),
+0681: 
+0682:         "excluded_observations_missing":
+0683:             int(
+0684:                 np.isfinite(
+0685:                     observed[
+0686:                         :,
+0687:                         saved_exclusion_mask
+0688:                     ]
+0689:                 ).sum()
+0690:             ) == 0,
+0691: 
+0692:         "excluded_baselines_missing":
+0693:             int(
+0694:                 np.isfinite(
+0695:                     baseline[
+0696:                         :,
+0697:                         saved_exclusion_mask
+0698:                     ]
+0699:                 ).sum()
+0700:             ) == 0,
+0701: 
+0702:         "excluded_anomalies_missing":
+0703:             int(
+0704:                 np.isfinite(
+0705:                     anomaly[
+0706:                         :,
+0707:                         saved_exclusion_mask
+0708:                     ]
+0709:                 ).sum()
+0710:             ) == 0,
+0711: 
+0712:         "diagnostic_table_has_251_rows":
+0713:             len(
+0714:                 pd.read_csv(
+0715:                     cell_diagnostics_file
+0716:                 )
+0717:             ) == 251,
+0718: 
+0719:         "diagnostic_table_has_three_exclusions":
+0720:             int(
+0721:                 (
+0722:                     pd.read_csv(
+0723:                         cell_diagnostics_file
+0724:                     )[
+0725:                         "analysis_status"
+0726:                     ]
+0727:                     == "excluded"
+0728:                 ).sum()
+0729:             ) == 3
+0730:     }
+0731: 
+0732:     print("\nCORRECTED STEP 6A VALIDATION")
+0733:     print("-" * 68)
+0734: 
+0735:     for name, passed in corrected_checks.items():
+0736:         print(
+0737:             name,
+0738:             "—",
+0739:             "PASS" if bool(passed) else "FAIL"
+0740:         )
+0741: 
+0742:     if not all(
+0743:         bool(value)
+0744:         for value
+0745:         in corrected_checks.values()
+0746:     ):
+0747:         raise ValueError(
+0748:             "Corrected Step 6A validation failed."
+0749:         )
+0750: 
+0751: print("\nExcluded cells")
+0752: 
+0753: for item in excluded_coordinates:
+0754:     print(
+0755:         item["latitude"],
+0756:         "N,",
+0757:         item["longitude"],
+0758:         "E —",
+0759:         item["development_observations"],
+0760:         "observations across",
+0761:         item["development_years"],
+0762:         "years"
+0763:     )
+0764: 
+0765: print(
+0766:     "\nSTEP 6A PASSED: 248 data-supported cells "
+0767:     "have valid Chlorophyll-a seasonal baselines and "
+0768:     "three data-insufficient boundary cells are "
+0769:     "explicitly excluded."
+0770: )
+
+===========================================================================
+NOTEBOOK CELL INDEX: 136
+===========================================================================
+
+0001: from pathlib import Path
+0002: 
+0003: import numpy as np
+0004: import pandas as pd
+0005: import xarray as xr
+0006: 
+0007: 
+0008: # ============================================================
+0009: # 1. FILES AND SETTINGS
+0010: # ============================================================
+0011: 
+0012: data_root = Path(
+0013:     "/content/drive/MyDrive/Phuket_Similan_Data"
+0014: )
+0015: 
+0016: input_file = (
+0017:     data_root
+0018:     / "Harmonized_Data"
+0019:     / "modis_chlorophyll_common_grid_2003_2025.nc"
+0020: )
+0021: 
+0022: output_table = (
+0023:     data_root
+0024:     / "Results"
+0025:     / "Tables"
+0026:     / "Chlorophyll_Baseline_Harmonic_Selection_One_SE.csv"
+0027: )
+0028: 
+0029: fold_table_file = (
+0030:     data_root
+0031:     / "Results"
+0032:     / "Tables"
+0033:     / "Chlorophyll_Baseline_Harmonic_Selection_Annual_Folds.csv"
+0034: )
+0035: 
+0036: candidate_harmonics = [1, 2, 3, 4]
+0037: development_years = np.arange(2003, 2021)
+0038: minimum_valid_overlap = 0.50
+0039: 
+0040: 
+0041: # ============================================================
+0042: # 2. LOAD CHLOROPHYLL-A DATA
+0043: # ============================================================
+0044: 
+0045: if not input_file.exists():
+0046:     raise FileNotFoundError(input_file)
+0047: 
+0048: with xr.open_dataset(input_file) as source:
+0049:     ds = source.load()
+0050: 
+0051: time = pd.DatetimeIndex(
+0052:     ds["time"].values
+0053: )
+0054: 
+0055: years = time.year.to_numpy()
+0056: 
+0057: chlorophyll = np.asarray(
+0058:     ds["chlor_a"].values,
+0059:     dtype=float
+0060: )
+0061: 
+0062: valid_overlap = np.asarray(
+0063:     ds["valid_overlap_fraction"].values,
+0064:     dtype=float
+0065: )
+0066: 
+0067: common_mask = np.asarray(
+0068:     ds["common_ocean_mask"].values
+0069: ).astype(bool)
+0070: 
+0071: retained_indices = np.argwhere(
+0072:     common_mask
+0073: )
+0074: 
+0075: quality_mask = (
+0076:     np.isfinite(chlorophyll)
+0077:     &
+0078:     (chlorophyll > 0)
+0079:     &
+0080:     np.isfinite(valid_overlap)
+0081:     &
+0082:     (
+0083:         valid_overlap
+0084:         >= minimum_valid_overlap
+0085:     )
+0086: )
+0087: 
+0088: quality_mask[:, ~common_mask] = False
+0089: 
+0090: log_chlorophyll = np.full_like(
+0091:     chlorophyll,
+0092:     np.nan,
+0093:     dtype=float
+0094: )
+0095: 
+0096: log_chlorophyll[
+0097:     quality_mask
+0098: ] = np.log(
+0099:     chlorophyll[
+0100:         quality_mask
+0101:     ]
+0102: )
+0103: 
+0104: 
+0105: # ============================================================
+0106: # 3. CYCLIC SEASONAL DESIGN MATRICES
+0107: # ============================================================
+0108: 
+0109: day_of_year = time.dayofyear.to_numpy(
+0110:     dtype=float
+0111: )
+0112: 
+0113: days_in_year = np.where(
+0114:     time.is_leap_year,
+0115:     366.0,
+0116:     365.0
+0117: )
+0118: 
+0119: seasonal_fraction = (
+0120:     day_of_year - 0.5
+0121: ) / days_in_year
+0122: 
+0123: seasonal_phase = (
+0124:     2.0
+0125:     * np.pi
+0126:     * seasonal_fraction
+0127: )
+0128: 
+0129: 
+0130: def harmonic_design(
+0131:     phase,
+0132:     number_harmonics
+0133: ):
+0134: 
+0135:     columns = [
+0136:         np.ones(
+0137:             len(phase),
+0138:             dtype=float
+0139:         )
+0140:     ]
+0141: 
+0142:     for harmonic in range(
+0143:         1,
+0144:         number_harmonics + 1
+0145:     ):
+0146: 
+0147:         columns.append(
+0148:             np.sin(
+0149:                 harmonic * phase
+0150:             )
+0151:         )
+0152: 
+0153:         columns.append(
+0154:             np.cos(
+0155:                 harmonic * phase
+0156:             )
+0157:         )
+0158: 
+0159:     return np.column_stack(
+0160:         columns
+0161:     )
+0162: 
+0163: 
+0164: design_matrices = {
+0165:     harmonics: harmonic_design(
+0166:         seasonal_phase,
+0167:         harmonics
+0168:     )
+0169:     for harmonics
+0170:     in candidate_harmonics
+0171: }
+0172: 
+0173: 
+0174: # ============================================================
+0175: # 4. WEIGHTED MODEL-FITTING FUNCTION
+0176: # ============================================================
+0177: 
+0178: def weighted_coefficients(
+0179:     design,
+0180:     response,
+0181:     weights
+0182: ):
+0183: 
+0184:     valid = (
+0185:         np.isfinite(response)
+0186:         &
+0187:         np.isfinite(weights)
+0188:         &
+0189:         (weights > 0)
+0190:     )
+0191: 
+0192:     X = design[valid]
+0193:     y = response[valid]
+0194:     w = weights[valid]
+0195: 
+0196:     if len(y) <= X.shape[1]:
+0197:         return None
+0198: 
+0199:     square_root_weights = np.sqrt(
+0200:         w
+0201:     )
+0202: 
+0203:     X_weighted = (
+0204:         X
+0205:         * square_root_weights[:, None]
+0206:     )
+0207: 
+0208:     y_weighted = (
+0209:         y
+0210:         * square_root_weights
+0211:     )
+0212: 
+0213:     coefficients, _, rank, _ = (
+0214:         np.linalg.lstsq(
+0215:             X_weighted,
+0216:             y_weighted,
+0217:             rcond=None
+0218:         )
+0219:     )
+0220: 
+0221:     if rank < X.shape[1]:
+0222:         return None
+0223: 
+0224:     return coefficients
+0225: 
+0226: 
+0227: # ============================================================
+0228: # 5. YEAR-BLOCKED CROSS-VALIDATION
+0229: # ============================================================
+0230: 
+0231: fold_rows = []
+0232: 
+0233: print("YEAR-BLOCKED HARMONIC CROSS-VALIDATION")
+0234: print("-" * 72)
+0235: 
+0236: for harmonics in candidate_harmonics:
+0237: 
+0238:     design = design_matrices[
+0239:         harmonics
+0240:     ]
+0241: 
+0242:     print(
+0243:         f"\nEvaluating {harmonics} harmonic(s)"
+0244:     )
+0245: 
+0246:     for held_out_year in development_years:
+0247: 
+0248:         training_time = (
+0249:             (years >= 2003)
+0250:             &
+0251:             (years <= 2020)
+0252:             &
+0253:             (years != held_out_year)
+0254:         )
+0255: 
+0256:         testing_time = (
+0257:             years == held_out_year
+0258:         )
+0259: 
+0260:         fold_weighted_sse = 0.0
+0261:         fold_weight_sum = 0.0
+0262:         fold_prediction_count = 0
+0263:         fitted_cells = 0
+0264: 
+0265:         for lat_index, lon_index in retained_indices:
+0266: 
+0267:             response = log_chlorophyll[
+0268:                 :,
+0269:                 lat_index,
+0270:                 lon_index
+0271:             ]
+0272: 
+0273:             weights = valid_overlap[
+0274:                 :,
+0275:                 lat_index,
+0276:                 lon_index
+0277:             ]
+0278: 
+0279:             training_response = np.where(
+0280:                 training_time
+0281:                 &
+0282:                 quality_mask[
+0283:                     :,
+0284:                     lat_index,
+0285:                     lon_index
+0286:                 ],
+0287:                 response,
+0288:                 np.nan
+0289:             )
+0290: 
+0291:             training_weights = np.where(
+0292:                 training_time
+0293:                 &
+0294:                 quality_mask[
+0295:                     :,
+0296:                     lat_index,
+0297:                     lon_index
+0298:                 ],
+0299:                 weights,
+0300:                 np.nan
+0301:             )
+0302: 
+0303:             coefficients = weighted_coefficients(
+0304:                 design,
+0305:                 training_response,
+0306:                 training_weights
+0307:             )
+0308: 
+0309:             if coefficients is None:
+0310:                 continue
+0311: 
+0312:             test_valid = (
+0313:                 testing_time
+0314:                 &
+0315:                 quality_mask[
+0316:                     :,
+0317:                     lat_index,
+0318:                     lon_index
+0319:                 ]
+0320:             )
+0321: 
+0322:             if not test_valid.any():
+0323:                 continue
+0324: 
+0325:             prediction = (
+0326:                 design[test_valid]
+0327:                 @ coefficients
+0328:             )
+0329: 
+0330:             observed = response[
+0331:                 test_valid
+0332:             ]
+0333: 
+0334:             test_weights = weights[
+0335:                 test_valid
+0336:             ]
+0337: 
+0338:             residual = (
+0339:                 observed
+0340:                 - prediction
+0341:             )
+0342: 
+0343:             fold_weighted_sse += float(
+0344:                 np.sum(
+0345:                     test_weights
+0346:                     * residual**2
+0347:                 )
+0348:             )
+0349: 
+0350:             fold_weight_sum += float(
+0351:                 np.sum(
+0352:                     test_weights
+0353:                 )
+0354:             )
+0355: 
+0356:             fold_prediction_count += int(
+0357:                 test_valid.sum()
+0358:             )
+0359: 
+0360:             fitted_cells += 1
+0361: 
+0362:         if fold_weight_sum <= 0:
+0363:             raise ValueError(
+0364:                 f"No predictions were available for "
+0365:                 f"{held_out_year} using "
+0366:                 f"{harmonics} harmonic(s)."
+0367:             )
+0368: 
+0369:         fold_rmse = np.sqrt(
+0370:             fold_weighted_sse
+0371:             / fold_weight_sum
+0372:         )
+0373: 
+0374:         fold_rows.append({
+0375:             "harmonics":
+0376:                 harmonics,
+0377: 
+0378:             "number_parameters":
+0379:                 1 + 2 * harmonics,
+0380: 
+0381:             "held_out_year":
+0382:                 held_out_year,
+0383: 
+0384:             "weighted_log_rmse":
+0385:                 fold_rmse,
+0386: 
+0387:             "prediction_count":
+0388:                 fold_prediction_count,
+0389: 
+0390:             "fitted_cells":
+0391:                 fitted_cells,
+0392: 
+0393:             "validation_weight":
+0394:                 fold_weight_sum
+0395:         })
+0396: 
+0397:         print(
+0398:             held_out_year,
+0399:             "RMSE:",
+0400:             round(
+0401:                 fold_rmse,
+0402:                 5
+0403:             ),
+0404:             "predictions:",
+0405:             fold_prediction_count
+0406:         )
+0407: 
+0408: 
+0409: # ============================================================
+0410: # 6. SAVE ANNUAL-FOLD RESULTS
+0411: # ============================================================
+0412: 
+0413: fold_table = pd.DataFrame(
+0414:     fold_rows
+0415: )
+0416: 
+0417: fold_table.to_csv(
+0418:     fold_table_file,
+0419:     index=False
+0420: )
+0421: 
+0422: 
+0423: # ============================================================
+0424: # 7. CALCULATE MEAN ERROR AND STANDARD ERROR
+0425: # ============================================================
+0426: 
+0427: summary_rows = []
+0428: 
+0429: for harmonics in candidate_harmonics:
+0430: 
+0431:     subset = fold_table.loc[
+0432:         fold_table[
+0433:             "harmonics"
+0434:         ] == harmonics
+0435:     ].copy()
+0436: 
+0437:     mean_rmse = float(
+0438:         subset[
+0439:             "weighted_log_rmse"
+0440:         ].mean()
+0441:     )
+0442: 
+0443:     standard_deviation = float(
+0444:         subset[
+0445:             "weighted_log_rmse"
+0446:         ].std(
+0447:             ddof=1
+0448:         )
+0449:     )
+0450: 
+0451:     standard_error = (
+0452:         standard_deviation
+0453:         / np.sqrt(
+0454:             len(subset)
+0455:         )
+0456:     )
+0457: 
+0458:     summary_rows.append({
+0459:         "harmonics":
+0460:             harmonics,
+0461: 
+0462:         "number_parameters":
+0463:             1 + 2 * harmonics,
+0464: 
+0465:         "mean_annual_fold_log_rmse":
+0466:             mean_rmse,
+0467: 
+0468:         "sd_annual_fold_log_rmse":
+0469:             standard_deviation,
+0470: 
+0471:         "se_annual_fold_log_rmse":
+0472:             standard_error,
+0473: 
+0474:         "annual_folds":
+0475:             len(subset),
+0476: 
+0477:         "total_predictions":
+0478:             int(
+0479:                 subset[
+0480:                     "prediction_count"
+0481:                 ].sum()
+0482:             ),
+0483: 
+0484:         "approximate_multiplicative_error":
+0485:             float(
+0486:                 np.exp(
+0487:                     mean_rmse
+0488:                 )
+0489:             )
+0490:     })
+0491: 
+0492: summary_table = pd.DataFrame(
+0493:     summary_rows
+0494: )
+0495: 
+0496: best_row_index = (
+0497:     summary_table[
+0498:         "mean_annual_fold_log_rmse"
+0499:     ].idxmin()
+0500: )
+0501: 
+0502: best_harmonics = int(
+0503:     summary_table.loc[
+0504:         best_row_index,
+0505:         "harmonics"
+0506:     ]
+0507: )
+0508: 
+0509: best_mean_rmse = float(
+0510:     summary_table.loc[
+0511:         best_row_index,
+0512:         "mean_annual_fold_log_rmse"
+0513:     ]
+0514: )
+0515: 
+0516: best_standard_error = float(
+0517:     summary_table.loc[
+0518:         best_row_index,
+0519:         "se_annual_fold_log_rmse"
+0520:     ]
+0521: )
+0522: 
+0523: one_se_threshold = (
+0524:     best_mean_rmse
+0525:     + best_standard_error
+0526: )
+0527: 
+0528: summary_table[
+0529:     "within_one_se_of_best"
+0530: ] = (
+0531:     summary_table[
+0532:         "mean_annual_fold_log_rmse"
+0533:     ]
+0534:     <= one_se_threshold
+0535: )
+0536: 
+0537: eligible_models = summary_table.loc[
+0538:     summary_table[
+0539:         "within_one_se_of_best"
+0540:     ]
+0541: ].copy()
+0542: 
+0543: selected_harmonics_one_se = int(
+0544:     eligible_models[
+0545:         "harmonics"
+0546:     ].min()
+0547: )
+0548: 
+0549: summary_table[
+0550:     "selected_by_one_se_rule"
+0551: ] = (
+0552:     summary_table[
+0553:         "harmonics"
+0554:     ]
+0555:     == selected_harmonics_one_se
+0556: )
+0557: 
+0558: summary_table[
+0559:     "absolute_minimum_rmse"
+0560: ] = (
+0561:     summary_table[
+0562:         "harmonics"
+0563:     ]
+0564:     == best_harmonics
+0565: )
+0566: 
+0567: summary_table[
+0568:     "one_se_threshold"
+0569: ] = one_se_threshold
+0570: 
+0571: summary_table.to_csv(
+0572:     output_table,
+0573:     index=False
+0574: )
+0575: 
+0576: 
+0577: # ============================================================
+0578: # 8. VALIDATION
+0579: # ============================================================
+0580: 
+0581: selection_checks = {
+0582:     "four_candidate_models":
+0583:         len(summary_table) == 4,
+0584: 
+0585:     "eighteen_folds_per_model":
+0586:         bool(
+0587:             (
+0588:                 summary_table[
+0589:                     "annual_folds"
+0590:                 ]
+0591:                 == 18
+0592:             ).all()
+0593:         ),
+0594: 
+0595:     "72_total_fold_rows":
+0596:         len(fold_table) == 72,
+0597: 
+0598:     "all_rmse_values_positive":
+0599:         bool(
+0600:             (
+0601:                 fold_table[
+0602:                     "weighted_log_rmse"
+0603:                 ]
+0604:                 > 0
+0605:             ).all()
+0606:         ),
+0607: 
+0608:     "one_absolute_best_model":
+0609:         int(
+0610:             summary_table[
+0611:                 "absolute_minimum_rmse"
+0612:             ].sum()
+0613:         ) == 1,
+0614: 
+0615:     "one_selected_model":
+0616:         int(
+0617:             summary_table[
+0618:                 "selected_by_one_se_rule"
+0619:             ].sum()
+0620:         ) == 1,
+0621: 
+0622:     "selected_model_within_one_se":
+0623:         bool(
+0624:             summary_table.loc[
+0625:                 summary_table[
+0626:                     "selected_by_one_se_rule"
+0627:                 ],
+0628:                 "within_one_se_of_best"
+0629:             ].iloc[0]
+0630:         )
+0631: }
+0632: 
+0633: print("\nONE-STANDARD-ERROR MODEL SELECTION")
+0634: print("-" * 72)
+0635: 
+0636: print(
+0637:     summary_table[
+0638:         [
+0639:             "harmonics",
+0640:             "number_parameters",
+0641:             "mean_annual_fold_log_rmse",
+0642:             "se_annual_fold_log_rmse",
+0643:             "within_one_se_of_best",
+0644:             "selected_by_one_se_rule"
+0645:         ]
+0646:     ].to_string(
+0647:         index=False
+0648:     )
+0649: )
+0650: 
+0651: print(
+0652:     "\nAbsolute minimum-RMSE model:",
+0653:     best_harmonics,
+0654:     "harmonic(s)"
+0655: )
+0656: 
+0657: print(
+0658:     "Best-model mean log-RMSE:",
+0659:     round(
+0660:         best_mean_rmse,
+0661:         6
+0662:     )
+0663: )
+0664: 
+0665: print(
+0666:     "Best-model standard error:",
+0667:     round(
+0668:         best_standard_error,
+0669:         6
+0670:     )
+0671: )
+0672: 
+0673: print(
+0674:     "One-standard-error threshold:",
+0675:     round(
+0676:         one_se_threshold,
+0677:         6
+0678:     )
+0679: )
+0680: 
+0681: print(
+0682:     "Model selected by one-SE rule:",
+0683:     selected_harmonics_one_se,
+0684:     "harmonic(s)"
+0685: )
+0686: 
+0687: print("\nValidation checks")
+0688: 
+0689: for name, passed in selection_checks.items():
+0690:     print(
+0691:         name,
+0692:         "—",
+0693:         "PASS" if bool(passed) else "FAIL"
+0694:     )
+0695: 
+0696: if not all(
+0697:     bool(value)
+0698:     for value
+0699:     in selection_checks.values()
+0700: ):
+0701:     raise ValueError(
+0702:         "Harmonic-selection validation failed."
+0703:     )
+0704: 
+0705: print("\nSaved annual folds:")
+0706: print(fold_table_file)
+0707: 
+0708: print("\nSaved one-SE summary:")
+0709: print(output_table)
+0710: 
+0711: print(
+0712:     "\nSTEP 6A.1 PASSED: the parsimonious harmonic "
+0713:     "complexity has been selected using year-blocked "
+0714:     "cross-validation and the one-standard-error rule."
+0715: )
+
+===========================================================================
+NOTEBOOK CELL INDEX: 137
+===========================================================================
+
+0001: from pathlib import Path
+0002: import os
+0003: 
+0004: import numpy as np
+0005: import pandas as pd
+0006: import xarray as xr
+0007: 
+0008: 
+0009: # ============================================================
+0010: # 1. FILE PATHS
+0011: # ============================================================
+0012: 
+0013: data_root = Path(
+0014:     "/content/drive/MyDrive/Phuket_Similan_Data"
+0015: )
+0016: 
+0017: harmonized_file = (
+0018:     data_root
+0019:     / "Harmonized_Data"
+0020:     / "modis_chlorophyll_common_grid_2003_2025.nc"
+0021: )
+0022: 
+0023: output_file = (
+0024:     data_root
+0025:     / "Analysis_Data"
+0026:     / "chlorophyll_seasonal_baseline_anomalies_2003_2025.nc"
+0027: )
+0028: 
+0029: temporary_file = output_file.with_name(
+0030:     output_file.stem
+0031:     + "_one_harmonic_tmp.nc"
+0032: )
+0033: 
+0034: cell_diagnostics_file = (
+0035:     data_root
+0036:     / "Results"
+0037:     / "Tables"
+0038:     / "Chlorophyll_Baseline_Cell_Diagnostics.csv"
+0039: )
+0040: 
+0041: one_se_selection_file = (
+0042:     data_root
+0043:     / "Results"
+0044:     / "Tables"
+0045:     / "Chlorophyll_Baseline_Harmonic_Selection_One_SE.csv"
+0046: )
+0047: 
+0048: residual_diagnostics_file = (
+0049:     data_root
+0050:     / "Results"
+0051:     / "Tables"
+0052:     / "Chlorophyll_Baseline_Residual_Seasonality.csv"
+0053: )
+0054: 
+0055: required_files = [
+0056:     harmonized_file,
+0057:     output_file,
+0058:     cell_diagnostics_file,
+0059:     one_se_selection_file
+0060: ]
+0061: 
+0062: for file in required_files:
+0063:     if not file.exists():
+0064:         raise FileNotFoundError(file)
+0065: 
+0066: 
+0067: # ============================================================
+0068: # 2. LOAD DATA
+0069: # ============================================================
+0070: 
+0071: with xr.open_dataset(
+0072:     harmonized_file
+0073: ) as source:
+0074:     source_ds = source.load()
+0075: 
+0076: with xr.open_dataset(
+0077:     output_file
+0078: ) as source:
+0079:     corrected_ds = source.load()
+0080: 
+0081: time = pd.DatetimeIndex(
+0082:     source_ds["time"].values
+0083: )
+0084: 
+0085: lat = np.asarray(
+0086:     source_ds["lat"].values
+0087: )
+0088: 
+0089: lon = np.asarray(
+0090:     source_ds["lon"].values
+0091: )
+0092: 
+0093: chlorophyll_source = np.asarray(
+0094:     source_ds["chlor_a"].values,
+0095:     dtype=float
+0096: )
+0097: 
+0098: valid_overlap = np.asarray(
+0099:     source_ds[
+0100:         "valid_overlap_fraction"
+0101:     ].values,
+0102:     dtype=float
+0103: )
+0104: 
+0105: common_mask = np.asarray(
+0106:     corrected_ds[
+0107:         "common_ocean_mask"
+0108:     ].values
+0109: ).astype(bool)
+0110: 
+0111: ecological_mask = np.asarray(
+0112:     corrected_ds[
+0113:         "ecological_analysis_mask"
+0114:     ].values
+0115: ).astype(bool)
+0116: 
+0117: excluded_mask = np.asarray(
+0118:     corrected_ds[
+0119:         "data_insufficient_mask"
+0120:     ].values
+0121: ).astype(bool)
+0122: 
+0123: ocean_area = np.asarray(
+0124:     corrected_ds[
+0125:         "ocean_area"
+0126:     ].values,
+0127:     dtype=float
+0128: )
+0129: 
+0130: quality_mask = np.asarray(
+0131:     corrected_ds[
+0132:         "observation_quality_mask"
+0133:     ].values
+0134: ).astype(bool)
+0135: 
+0136: n_time, n_lat, n_lon = (
+0137:     chlorophyll_source.shape
+0138: )
+0139: 
+0140: years = time.year.to_numpy()
+0141: 
+0142: development_time = (
+0143:     (years >= 2003)
+0144:     &
+0145:     (years <= 2020)
+0146: )
+0147: 
+0148: independent_time = (
+0149:     (years >= 2021)
+0150:     &
+0151:     (years <= 2025)
+0152: )
+0153: 
+0154: if int(ecological_mask.sum()) != 248:
+0155:     raise ValueError(
+0156:         "Expected 248 ecological analysis cells."
+0157:     )
+0158: 
+0159: if int(excluded_mask.sum()) != 3:
+0160:     raise ValueError(
+0161:         "Expected three data-insufficient cells."
+0162:     )
+0163: 
+0164: 
+0165: # ============================================================
+0166: # 3. QUALITY-CONTROLLED LOG CHLOROPHYLL-A
+0167: # ============================================================
+0168: 
+0169: analysis_chlorophyll = np.where(
+0170:     quality_mask,
+0171:     chlorophyll_source,
+0172:     np.nan
+0173: )
+0174: 
+0175: analysis_chlorophyll[
+0176:     :,
+0177:     ~ecological_mask
+0178: ] = np.nan
+0179: 
+0180: log_chlorophyll = np.full(
+0181:     chlorophyll_source.shape,
+0182:     np.nan,
+0183:     dtype=float
+0184: )
+0185: 
+0186: valid_log_values = (
+0187:     np.isfinite(
+0188:         analysis_chlorophyll
+0189:     )
+0190:     &
+0191:     (
+0192:         analysis_chlorophyll > 0
+0193:     )
+0194: )
+0195: 
+0196: log_chlorophyll[
+0197:     valid_log_values
+0198: ] = np.log(
+0199:     analysis_chlorophyll[
+0200:         valid_log_values
+0201:     ]
+0202: )
+0203: 
+0204: 
+0205: # ============================================================
+0206: # 4. ONE-HARMONIC DESIGN MATRIX
+0207: # ============================================================
+0208: 
+0209: day_of_year = time.dayofyear.to_numpy(
+0210:     dtype=float
+0211: )
+0212: 
+0213: days_in_year = np.where(
+0214:     time.is_leap_year,
+0215:     366.0,
+0216:     365.0
+0217: )
+0218: 
+0219: seasonal_fraction = (
+0220:     day_of_year - 0.5
+0221: ) / days_in_year
+0222: 
+0223: seasonal_phase = (
+0224:     2.0
+0225:     * np.pi
+0226:     * seasonal_fraction
+0227: )
+0228: 
+0229: design = np.column_stack([
+0230:     np.ones(
+0231:         n_time,
+0232:         dtype=float
+0233:     ),
+0234:     np.sin(
+0235:         seasonal_phase
+0236:     ),
+0237:     np.cos(
+0238:         seasonal_phase
+0239:     )
+0240: ])
+0241: 
+0242: number_parameters = design.shape[1]
+0243: 
+0244: if number_parameters != 3:
+0245:     raise ValueError(
+0246:         "The one-harmonic design must contain "
+0247:         "three parameters."
+0248:     )
+0249: 
+0250: 
+0251: # ============================================================
+0252: # 5. WEIGHTED FITTING FUNCTION
+0253: # ============================================================
+0254: 
+0255: def weighted_fit(
+0256:     X,
+0257:     response,
+0258:     weights
+0259: ):
+0260: 
+0261:     valid = (
+0262:         np.isfinite(response)
+0263:         &
+0264:         np.isfinite(weights)
+0265:         &
+0266:         (weights > 0)
+0267:     )
+0268: 
+0269:     X_valid = X[valid]
+0270:     y_valid = response[valid]
+0271:     w_valid = weights[valid]
+0272: 
+0273:     if len(y_valid) <= X_valid.shape[1]:
+0274:         return None
+0275: 
+0276:     square_root_weights = np.sqrt(
+0277:         w_valid
+0278:     )
+0279: 
+0280:     X_weighted = (
+0281:         X_valid
+0282:         * square_root_weights[:, None]
+0283:     )
+0284: 
+0285:     y_weighted = (
+0286:         y_valid
+0287:         * square_root_weights
+0288:     )
+0289: 
+0290:     coefficients, _, rank, _ = (
+0291:         np.linalg.lstsq(
+0292:             X_weighted,
+0293:             y_weighted,
+0294:             rcond=None
+0295:         )
+0296:     )
+0297: 
+0298:     if rank < X_valid.shape[1]:
+0299:         return None
+0300: 
+0301:     fitted = (
+0302:         X_valid
+0303:         @ coefficients
+0304:     )
+0305: 
+0306:     residuals = (
+0307:         y_valid
+0308:         - fitted
+0309:     )
+0310: 
+0311:     weighted_sse = float(
+0312:         np.sum(
+0313:             w_valid
+0314:             * residuals**2
+0315:         )
+0316:     )
+0317: 
+0318:     degrees_freedom = (
+0319:         len(y_valid)
+0320:         - X_valid.shape[1]
+0321:     )
+0322: 
+0323:     residual_variance = (
+0324:         weighted_sse
+0325:         / degrees_freedom
+0326:     )
+0327: 
+0328:     information_matrix = (
+0329:         X_valid.T
+0330:         @ (
+0331:             w_valid[:, None]
+0332:             * X_valid
+0333:         )
+0334:     )
+0335: 
+0336:     covariance = (
+0337:         residual_variance
+0338:         * np.linalg.pinv(
+0339:             information_matrix
+0340:         )
+0341:     )
+0342: 
+0343:     return {
+0344:         "coefficients":
+0345:             coefficients,
+0346: 
+0347:         "covariance":
+0348:             covariance,
+0349: 
+0350:         "residual_variance":
+0351:             residual_variance,
+0352: 
+0353:         "number_observations":
+0354:             len(y_valid),
+0355: 
+0356:         "weight_sum":
+0357:             float(
+0358:                 np.sum(
+0359:                     w_valid
+0360:                 )
+0361:             )
+0362:     }
+0363: 
+0364: 
+0365: # ============================================================
+0366: # 6. FIT THE 248 CELL-SPECIFIC BASELINES
+0367: # ============================================================
+0368: 
+0369: baseline_log = np.full(
+0370:     chlorophyll_source.shape,
+0371:     np.nan,
+0372:     dtype=float
+0373: )
+0374: 
+0375: baseline_log_se = np.full(
+0376:     chlorophyll_source.shape,
+0377:     np.nan,
+0378:     dtype=float
+0379: )
+0380: 
+0381: residual_log_sd = np.full(
+0382:     (
+0383:         n_lat,
+0384:         n_lon
+0385:     ),
+0386:     np.nan,
+0387:     dtype=float
+0388: )
+0389: 
+0390: training_rmse = np.full(
+0391:     (
+0392:         n_lat,
+0393:         n_lon
+0394:     ),
+0395:     np.nan,
+0396:     dtype=float
+0397: )
+0398: 
+0399: intercept_coefficient = np.full(
+0400:     (
+0401:         n_lat,
+0402:         n_lon
+0403:     ),
+0404:     np.nan,
+0405:     dtype=float
+0406: )
+0407: 
+0408: sine_coefficient = np.full(
+0409:     (
+0410:         n_lat,
+0411:         n_lon
+0412:     ),
+0413:     np.nan,
+0414:     dtype=float
+0415: )
+0416: 
+0417: cosine_coefficient = np.full(
+0418:     (
+0419:         n_lat,
+0420:         n_lon
+0421:     ),
+0422:     np.nan,
+0423:     dtype=float
+0424: )
+0425: 
+0426: ecological_indices = np.argwhere(
+0427:     ecological_mask
+0428: )
+0429: 
+0430: print("REFITTING ONE-HARMONIC BASELINES")
+0431: print("-" * 70)
+0432: 
+0433: for cell_number, (
+0434:     lat_index,
+0435:     lon_index
+0436: ) in enumerate(
+0437:     ecological_indices,
+0438:     start=1
+0439: ):
+0440: 
+0441:     response = log_chlorophyll[
+0442:         :,
+0443:         lat_index,
+0444:         lon_index
+0445:     ]
+0446: 
+0447:     cell_weights = valid_overlap[
+0448:         :,
+0449:         lat_index,
+0450:         lon_index
+0451:     ]
+0452: 
+0453:     training_valid = (
+0454:         development_time
+0455:         &
+0456:         quality_mask[
+0457:             :,
+0458:             lat_index,
+0459:             lon_index
+0460:         ]
+0461:     )
+0462: 
+0463:     fitting_response = np.where(
+0464:         training_valid,
+0465:         response,
+0466:         np.nan
+0467:     )
+0468: 
+0469:     fitting_weights = np.where(
+0470:         training_valid,
+0471:         cell_weights,
+0472:         np.nan
+0473:     )
+0474: 
+0475:     fitted_model = weighted_fit(
+0476:         design,
+0477:         fitting_response,
+0478:         fitting_weights
+0479:     )
+0480: 
+0481:     if fitted_model is None:
+0482:         raise ValueError(
+0483:             "One-harmonic model failed for cell "
+0484:             f"{lat_index}, {lon_index}."
+0485:         )
+0486: 
+0487:     coefficients = fitted_model[
+0488:         "coefficients"
+0489:     ]
+0490: 
+0491:     covariance = fitted_model[
+0492:         "covariance"
+0493:     ]
+0494: 
+0495:     predicted_log_baseline = (
+0496:         design
+0497:         @ coefficients
+0498:     )
+0499: 
+0500:     prediction_variance = np.einsum(
+0501:         "ij,jk,ik->i",
+0502:         design,
+0503:         covariance,
+0504:         design
+0505:     )
+0506: 
+0507:     prediction_variance = np.maximum(
+0508:         prediction_variance,
+0509:         0
+0510:     )
+0511: 
+0512:     predicted_log_se = np.sqrt(
+0513:         prediction_variance
+0514:     )
+0515: 
+0516:     baseline_log[
+0517:         :,
+0518:         lat_index,
+0519:         lon_index
+0520:     ] = predicted_log_baseline
+0521: 
+0522:     baseline_log_se[
+0523:         :,
+0524:         lat_index,
+0525:         lon_index
+0526:     ] = predicted_log_se
+0527: 
+0528:     residual_log_sd[
+0529:         lat_index,
+0530:         lon_index
+0531:     ] = np.sqrt(
+0532:         fitted_model[
+0533:             "residual_variance"
+0534:         ]
+0535:     )
+0536: 
+0537:     intercept_coefficient[
+0538:         lat_index,
+0539:         lon_index
+0540:     ] = coefficients[0]
+0541: 
+0542:     sine_coefficient[
+0543:         lat_index,
+0544:         lon_index
+0545:     ] = coefficients[1]
+0546: 
+0547:     cosine_coefficient[
+0548:         lat_index,
+0549:         lon_index
+0550:     ] = coefficients[2]
+0551: 
+0552:     residuals = (
+0553:         response[
+0554:             training_valid
+0555:         ]
+0556:         -
+0557:         predicted_log_baseline[
+0558:             training_valid
+0559:         ]
+0560:     )
+0561: 
+0562:     weights_valid = cell_weights[
+0563:         training_valid
+0564:     ]
+0565: 
+0566:     training_rmse[
+0567:         lat_index,
+0568:         lon_index
+0569:     ] = np.sqrt(
+0570:         np.sum(
+0571:             weights_valid
+0572:             * residuals**2
+0573:         )
+0574:         /
+0575:         np.sum(
+0576:             weights_valid
+0577:         )
+0578:     )
+0579: 
+0580:     if (
+0581:         cell_number % 50 == 0
+0582:         or
+0583:         cell_number
+0584:         == len(ecological_indices)
+0585:     ):
+0586:         print(
+0587:             f"Processed cells: "
+0588:             f"{cell_number}/"
+0589:             f"{len(ecological_indices)}"
+0590:         )
+0591: 
+0592: 
+0593: # ============================================================
+0594: # 7. CALCULATE BASELINES AND ANOMALIES
+0595: # ============================================================
+0596: 
+0597: baseline_chlorophyll = np.exp(
+0598:     baseline_log
+0599: )
+0600: 
+0601: baseline_lower_95 = np.exp(
+0602:     baseline_log
+0603:     - 1.96
+0604:     * baseline_log_se
+0605: )
+0606: 
+0607: baseline_upper_95 = np.exp(
+0608:     baseline_log
+0609:     + 1.96
+0610:     * baseline_log_se
+0611: )
+0612: 
+0613: log_anomaly = (
+0614:     log_chlorophyll
+0615:     - baseline_log
+0616: )
+0617: 
+0618: proportional_anomaly = (
+0619:     np.exp(
+0620:         log_anomaly
+0621:     )
+0622:     - 1.0
+0623: )
+0624: 
+0625: percentage_anomaly = (
+0626:     proportional_anomaly
+0627:     * 100.0
+0628: )
+0629: 
+0630: # Explicitly retain exclusions as missing
+0631: for array in [
+0632:     baseline_log,
+0633:     baseline_log_se,
+0634:     baseline_chlorophyll,
+0635:     baseline_lower_95,
+0636:     baseline_upper_95,
+0637:     log_anomaly,
+0638:     proportional_anomaly,
+0639:     percentage_anomaly
+0640: ]:
+0641:     array[:, ~ecological_mask] = np.nan
+0642: 
+0643: 
+0644: # ============================================================
+0645: # 8. RESIDUAL-SEASONALITY DIAGNOSTIC
+0646: # ============================================================
+0647: 
+0648: additional_harmonic_design = np.column_stack([
+0649:     np.ones(
+0650:         n_time,
+0651:         dtype=float
+0652:     ),
+0653:     np.sin(
+0654:         2 * seasonal_phase
+0655:     ),
+0656:     np.cos(
+0657:         2 * seasonal_phase
+0658:     ),
+0659:     np.sin(
+0660:         3 * seasonal_phase
+0661:     ),
+0662:     np.cos(
+0663:         3 * seasonal_phase
+0664:     ),
+0665:     np.sin(
+0666:         4 * seasonal_phase
+0667:     ),
+0668:     np.cos(
+0669:         4 * seasonal_phase
+0670:     )
+0671: ])
+0672: 
+0673: residual_seasonality_r2 = np.full(
+0674:     (
+0675:         n_lat,
+0676:         n_lon
+0677:     ),
+0678:     np.nan,
+0679:     dtype=float
+0680: )
+0681: 
+0682: residual_diagnostic_rows = []
+0683: 
+0684: for cell_id, (
+0685:     lat_index,
+0686:     lon_index
+0687: ) in enumerate(
+0688:     ecological_indices,
+0689:     start=1
+0690: ):
+0691: 
+0692:     valid = (
+0693:         development_time
+0694:         &
+0695:         np.isfinite(
+0696:             log_anomaly[
+0697:                 :,
+0698:                 lat_index,
+0699:                 lon_index
+0700:             ]
+0701:         )
+0702:     )
+0703: 
+0704:     residual_response = (
+0705:         log_anomaly[
+0706:             valid,
+0707:             lat_index,
+0708:             lon_index
+0709:         ]
+0710:     )
+0711: 
+0712:     residual_weights = (
+0713:         valid_overlap[
+0714:             valid,
+0715:             lat_index,
+0716:             lon_index
+0717:         ]
+0718:     )
+0719: 
+0720:     X_extra = (
+0721:         additional_harmonic_design[
+0722:             valid
+0723:         ]
+0724:     )
+0725: 
+0726:     extra_model = weighted_fit(
+0727:         X_extra,
+0728:         residual_response,
+0729:         residual_weights
+0730:     )
+0731: 
+0732:     weighted_mean = np.average(
+0733:         residual_response,
+0734:         weights=residual_weights
+0735:     )
+0736: 
+0737:     null_sse = np.sum(
+0738:         residual_weights
+0739:         * (
+0740:             residual_response
+0741:             - weighted_mean
+0742:         )**2
+0743:     )
+0744: 
+0745:     if (
+0746:         extra_model is not None
+0747:         and
+0748:         null_sse > 0
+0749:     ):
+0750: 
+0751:         extra_prediction = (
+0752:             X_extra
+0753:             @ extra_model[
+0754:                 "coefficients"
+0755:             ]
+0756:         )
+0757: 
+0758:         extra_sse = np.sum(
+0759:             residual_weights
+0760:             * (
+0761:                 residual_response
+0762:                 - extra_prediction
+0763:             )**2
+0764:         )
+0765: 
+0766:         r_squared = max(
+0767:             0.0,
+0768:             1.0
+0769:             - extra_sse
+0770:             / null_sse
+0771:         )
+0772: 
+0773:     else:
+0774:         r_squared = np.nan
+0775: 
+0776:     residual_seasonality_r2[
+0777:         lat_index,
+0778:         lon_index
+0779:     ] = r_squared
+0780: 
+0781:     residual_diagnostic_rows.append({
+0782:         "cell_id":
+0783:             cell_id,
+0784: 
+0785:         "lat_index":
+0786:             int(lat_index),
+0787: 
+0788:         "lon_index":
+0789:             int(lon_index),
+0790: 
+0791:         "latitude":
+0792:             float(
+0793:                 lat[lat_index]
+0794:             ),
+0795: 
+0796:         "longitude":
+0797:             float(
+0798:                 lon[lon_index]
+0799:             ),
+0800: 
+0801:         "development_observations":
+0802:             int(valid.sum()),
+0803: 
+0804:         "additional_harmonic_r_squared":
+0805:             r_squared
+0806:     })
+0807: 
+0808: residual_diagnostics = pd.DataFrame(
+0809:     residual_diagnostic_rows
+0810: )
+0811: 
+0812: residual_diagnostics.to_csv(
+0813:     residual_diagnostics_file,
+0814:     index=False
+0815: )
+0816: 
+0817: 
+0818: # ============================================================
+0819: # 9. RECALCULATE CORRIDOR-SCALE SERIES
+0820: # ============================================================
+0821: 
+0822: corridor_log_chlorophyll = np.full(
+0823:     n_time,
+0824:     np.nan,
+0825:     dtype=float
+0826: )
+0827: 
+0828: corridor_log_baseline = np.full(
+0829:     n_time,
+0830:     np.nan,
+0831:     dtype=float
+0832: )
+0833: 
+0834: corridor_log_anomaly = np.full(
+0835:     n_time,
+0836:     np.nan,
+0837:     dtype=float
+0838: )
+0839: 
+0840: corridor_observed_area_fraction = np.zeros(
+0841:     n_time,
+0842:     dtype=float
+0843: )
+0844: 
+0845: total_ecological_area = float(
+0846:     np.nansum(
+0847:         ocean_area[
+0848:             ecological_mask
+0849:         ]
+0850:     )
+0851: )
+0852: 
+0853: for time_index in range(
+0854:     n_time
+0855: ):
+0856: 
+0857:     valid_cells = (
+0858:         ecological_mask
+0859:         &
+0860:         np.isfinite(
+0861:             log_chlorophyll[
+0862:                 time_index
+0863:             ]
+0864:         )
+0865:         &
+0866:         np.isfinite(
+0867:             baseline_log[
+0868:                 time_index
+0869:             ]
+0870:         )
+0871:     )
+0872: 
+0873:     if not valid_cells.any():
+0874:         continue
+0875: 
+0876:     cell_area_weights = ocean_area[
+0877:         valid_cells
+0878:     ]
+0879: 
+0880:     represented_area = float(
+0881:         np.sum(
+0882:             cell_area_weights
+0883:         )
+0884:     )
+0885: 
+0886:     normalized_weights = (
+0887:         cell_area_weights
+0888:         / represented_area
+0889:     )
+0890: 
+0891:     corridor_log_chlorophyll[
+0892:         time_index
+0893:     ] = float(
+0894:         np.sum(
+0895:             normalized_weights
+0896:             * log_chlorophyll[
+0897:                 time_index
+0898:             ][valid_cells]
+0899:         )
+0900:     )
+0901: 
+0902:     corridor_log_baseline[
+0903:         time_index
+0904:     ] = float(
+0905:         np.sum(
+0906:             normalized_weights
+0907:             * baseline_log[
+0908:                 time_index
+0909:             ][valid_cells]
+0910:         )
+0911:     )
+0912: 
+0913:     corridor_log_anomaly[
+0914:         time_index
+0915:     ] = (
+0916:         corridor_log_chlorophyll[
+0917:             time_index
+0918:         ]
+0919:         -
+0920:         corridor_log_baseline[
+0921:             time_index
+0922:         ]
+0923:     )
+0924: 
+0925:     corridor_observed_area_fraction[
+0926:         time_index
+0927:     ] = (
+0928:         represented_area
+0929:         / total_ecological_area
+0930:     )
+0931: 
+0932: corridor_geometric_chlorophyll = np.exp(
+0933:     corridor_log_chlorophyll
+0934: )
+0935: 
+0936: corridor_geometric_baseline = np.exp(
+0937:     corridor_log_baseline
+0938: )
+0939: 
+0940: corridor_percentage_anomaly = (
+0941:     np.exp(
+0942:         corridor_log_anomaly
+0943:     )
+0944:     - 1.0
+0945: ) * 100.0
+0946: 
+0947: 
+0948: # ============================================================
+0949: # 10. UPDATE NETCDF VARIABLES
+0950: # ============================================================
+0951: 
+0952: corrected_ds[
+0953:     "chlor_a_observed"
+0954: ].values = analysis_chlorophyll.astype(
+0955:     np.float32
+0956: )
+0957: 
+0958: corrected_ds[
+0959:     "seasonal_baseline_chlor_a"
+0960: ].values = baseline_chlorophyll.astype(
+0961:     np.float32
+0962: )
+0963: 
+0964: corrected_ds[
+0965:     "seasonal_baseline_lower_95"
+0966: ].values = baseline_lower_95.astype(
+0967:     np.float32
+0968: )
+0969: 
+0970: corrected_ds[
+0971:     "seasonal_baseline_upper_95"
+0972: ].values = baseline_upper_95.astype(
+0973:     np.float32
+0974: )
+0975: 
+0976: corrected_ds[
+0977:     "seasonal_baseline_log"
+0978: ].values = baseline_log.astype(
+0979:     np.float32
+0980: )
+0981: 
+0982: corrected_ds[
+0983:     "seasonal_baseline_log_se"
+0984: ].values = baseline_log_se.astype(
+0985:     np.float32
+0986: )
+0987: 
+0988: corrected_ds[
+0989:     "log_chlorophyll_anomaly"
+0990: ].values = log_anomaly.astype(
+0991:     np.float32
+0992: )
+0993: 
+0994: corrected_ds[
+0995:     "proportional_chlorophyll_anomaly"
+0996: ].values = proportional_anomaly.astype(
+0997:     np.float32
+0998: )
+0999: 
+1000: corrected_ds[
+1001:     "percentage_chlorophyll_anomaly"
+1002: ].values = percentage_anomaly.astype(
+1003:     np.float32
+1004: )
+1005: 
+1006: corrected_ds[
+1007:     "baseline_residual_log_sd"
+1008: ].values = residual_log_sd.astype(
+1009:     np.float32
+1010: )
+1011: 
+1012: corrected_ds[
+1013:     "corridor_geometric_chlor_a"
+1014: ].values = corridor_geometric_chlorophyll.astype(
+1015:     np.float32
+1016: )
+1017: 
+1018: corrected_ds[
+1019:     "corridor_geometric_baseline"
+1020: ].values = corridor_geometric_baseline.astype(
+1021:     np.float32
+1022: )
+1023: 
+1024: corrected_ds[
+1025:     "corridor_log_chlorophyll_anomaly"
+1026: ].values = corridor_log_anomaly.astype(
+1027:     np.float32
+1028: )
+1029: 
+1030: corrected_ds[
+1031:     "corridor_percentage_chlorophyll_anomaly"
+1032: ].values = corridor_percentage_anomaly.astype(
+1033:     np.float32
+1034: )
+1035: 
+1036: corrected_ds[
+1037:     "corridor_observed_area_fraction"
+1038: ].values = corridor_observed_area_fraction.astype(
+1039:     np.float32
+1040: )
+1041: 
+1042: 
+1043: # Add fitted coefficients and residual diagnostic
+1044: corrected_ds[
+1045:     "baseline_intercept"
+1046: ] = (
+1047:     (
+1048:         "lat",
+1049:         "lon"
+1050:     ),
+1051:     intercept_coefficient.astype(
+1052:         np.float32
+1053:     )
+1054: )
+1055: 
+1056: corrected_ds[
+1057:     "baseline_annual_sine_coefficient"
+1058: ] = (
+1059:     (
+1060:         "lat",
+1061:         "lon"
+1062:     ),
+1063:     sine_coefficient.astype(
+1064:         np.float32
+1065:     )
+1066: )
+1067: 
+1068: corrected_ds[
+1069:     "baseline_annual_cosine_coefficient"
+1070: ] = (
+1071:     (
+1072:         "lat",
+1073:         "lon"
+1074:     ),
+1075:     cosine_coefficient.astype(
+1076:         np.float32
+1077:     )
+1078: )
+1079: 
+1080: corrected_ds[
+1081:     "training_weighted_log_rmse"
+1082: ] = (
+1083:     (
+1084:         "lat",
+1085:         "lon"
+1086:     ),
+1087:     training_rmse.astype(
+1088:         np.float32
+1089:     )
+1090: )
+1091: 
+1092: corrected_ds[
+1093:     "residual_additional_harmonic_r_squared"
+1094: ] = (
+1095:     (
+1096:         "lat",
+1097:         "lon"
+1098:     ),
+1099:     residual_seasonality_r2.astype(
+1100:         np.float32
+1101:     )
+1102: )
+1103: 
+1104: corrected_ds[
+1105:     "baseline_intercept"
+1106: ].attrs.update({
+1107:     "long_name":
+1108:         "Intercept of the one-harmonic seasonal "
+1109:         "log Chlorophyll-a baseline",
+1110: 
+1111:     "units":
+1112:         "log(mg m-3)"
+1113: })
+1114: 
+1115: corrected_ds[
+1116:     "baseline_annual_sine_coefficient"
+1117: ].attrs.update({
+1118:     "long_name":
+1119:         "Annual sine coefficient of the seasonal "
+1120:         "log Chlorophyll-a baseline",
+1121: 
+1122:     "units":
+1123:         "log(mg m-3)"
+1124: })
+1125: 
+1126: corrected_ds[
+1127:     "baseline_annual_cosine_coefficient"
+1128: ].attrs.update({
+1129:     "long_name":
+1130:         "Annual cosine coefficient of the seasonal "
+1131:         "log Chlorophyll-a baseline",
+1132: 
+1133:     "units":
+1134:         "log(mg m-3)"
+1135: })
+1136: 
+1137: corrected_ds[
+1138:     "residual_additional_harmonic_r_squared"
+1139: ].attrs.update({
+1140:     "long_name":
+1141:         "Proportion of development residual variance "
+1142:         "explained by harmonics two through four",
+1143: 
+1144:     "units":
+1145:         "1"
+1146: })
+1147: 
+1148: 
+1149: # ============================================================
+1150: # 11. UPDATE DATASET METADATA
+1151: # ============================================================
+1152: 
+1153: corrected_ds.attrs.update({
+1154:     "selected_harmonics":
+1155:         1,
+1156: 
+1157:     "number_baseline_parameters_per_cell":
+1158:         3,
+1159: 
+1160:     "harmonic_selection_method":
+1161:         "Leave-one-year-out validation over 2003-2020 "
+1162:         "followed by the one-standard-error rule",
+1163: 
+1164:     "absolute_minimum_rmse_harmonics":
+1165:         3,
+1166: 
+1167:     "one_standard_error_selected_harmonics":
+1168:         1,
+1169: 
+1170:     "baseline_method":
+1171:         "Cell-specific weighted one-harmonic cyclic "
+1172:         "regression fitted to log Chlorophyll-a",
+1173: 
+1174:     "baseline_refit_status":
+1175:         "Final one-harmonic baseline",
+1176: 
+1177:     "ecological_analysis_cells":
+1178:         248,
+1179: 
+1180:     "data_insufficient_cells":
+1181:         3,
+1182: 
+1183:     "corridor_area_definition":
+1184:         "Area of 248 data-supported Chlorophyll-a cells"
+1185: })
+1186: 
+1187: 
+1188: # ============================================================
+1189: # 12. UPDATE CELL-DIAGNOSTIC TABLE
+1190: # ============================================================
+1191: 
+1192: cell_diagnostics = pd.read_csv(
+1193:     cell_diagnostics_file
+1194: )
+1195: 
+1196: for row_index, row in (
+1197:     cell_diagnostics.iterrows()
+1198: ):
+1199: 
+1200:     lat_index = int(
+1201:         row["lat_index"]
+1202:     )
+1203: 
+1204:     lon_index = int(
+1205:         row["lon_index"]
+1206:     )
+1207: 
+1208:     if ecological_mask[
+1209:         lat_index,
+1210:         lon_index
+1211:     ]:
+1212: 
+1213:         cell_diagnostics.loc[
+1214:             row_index,
+1215:             "selected_harmonics"
+1216:         ] = 1
+1217: 
+1218:         cell_diagnostics.loc[
+1219:             row_index,
+1220:             "number_parameters"
+1221:         ] = 3
+1222: 
+1223:         cell_diagnostics.loc[
+1224:             row_index,
+1225:             "training_weighted_log_rmse"
+1226:         ] = training_rmse[
+1227:             lat_index,
+1228:             lon_index
+1229:         ]
+1230: 
+1231:         cell_diagnostics.loc[
+1232:             row_index,
+1233:             "residual_log_sd"
+1234:         ] = residual_log_sd[
+1235:             lat_index,
+1236:             lon_index
+1237:         ]
+1238: 
+1239:         cell_diagnostics.loc[
+1240:             row_index,
+1241:             "additional_harmonic_r_squared"
+1242:         ] = residual_seasonality_r2[
+1243:             lat_index,
+1244:             lon_index
+1245:         ]
+1246: 
+1247:     else:
+1248: 
+1249:         cell_diagnostics.loc[
+1250:             row_index,
+1251:             "selected_harmonics"
+1252:         ] = 1
+1253: 
+1254:         cell_diagnostics.loc[
+1255:             row_index,
+1256:             "number_parameters"
+1257:         ] = 3
+1258: 
+1259:         cell_diagnostics.loc[
+1260:             row_index,
+1261:             "additional_harmonic_r_squared"
+1262:         ] = np.nan
+1263: 
+1264: cell_diagnostics.to_csv(
+1265:     cell_diagnostics_file,
+1266:     index=False
+1267: )
+1268: 
+1269: 
+1270: # ============================================================
+1271: # 13. SAVE CORRECTED NETCDF ATOMICALLY
+1272: # ============================================================
+1273: 
+1274: if temporary_file.exists():
+1275:     temporary_file.unlink()
+1276: 
+1277: encoding = {}
+1278: 
+1279: for variable in corrected_ds.data_vars:
+1280: 
+1281:     if np.issubdtype(
+1282:         corrected_ds[variable].dtype,
+1283:         np.floating
+1284:     ):
+1285:         encoding[variable] = {
+1286:             "zlib": True,
+1287:             "complevel": 4,
+1288:             "shuffle": True
+1289:         }
+1290: 
+1291: corrected_ds.to_netcdf(
+1292:     temporary_file,
+1293:     encoding=encoding
+1294: )
+1295: 
+1296: os.replace(
+1297:     temporary_file,
+1298:     output_file
+1299: )
+1300: 
+1301: print("\nONE-HARMONIC REFIT COMPLETED")
+1302: print("-" * 70)
+1303: print("Saved:", output_file)
+1304: print(
+1305:     "File size:",
+1306:     round(
+1307:         output_file.stat().st_size
+1308:         / (1024**2),
+1309:         2
+1310:     ),
+1311:     "MB"
+1312: )
+1313: print(
+1314:     "Residual diagnostics:",
+1315:     residual_diagnostics_file
+1316: )
+1317: 
+1318: 
+1319: # ============================================================
+1320: # 14. FINAL VALIDATION
+1321: # ============================================================
+1322: 
+1323: with xr.open_dataset(
+1324:     output_file
+1325: ) as validation_ds:
+1326: 
+1327:     saved_ecological_mask = np.asarray(
+1328:         validation_ds[
+1329:             "ecological_analysis_mask"
+1330:         ].values
+1331:     ).astype(bool)
+1332: 
+1333:     saved_excluded_mask = np.asarray(
+1334:         validation_ds[
+1335:             "data_insufficient_mask"
+1336:         ].values
+1337:     ).astype(bool)
+1338: 
+1339:     saved_observed = np.asarray(
+1340:         validation_ds[
+1341:             "chlor_a_observed"
+1342:         ].values
+1343:     )
+1344: 
+1345:     saved_baseline = np.asarray(
+1346:         validation_ds[
+1347:             "seasonal_baseline_chlor_a"
+1348:         ].values
+1349:     )
+1350: 
+1351:     saved_lower = np.asarray(
+1352:         validation_ds[
+1353:             "seasonal_baseline_lower_95"
+1354:         ].values
+1355:     )
+1356: 
+1357:     saved_upper = np.asarray(
+1358:         validation_ds[
+1359:             "seasonal_baseline_upper_95"
+1360:         ].values
+1361:     )
+1362: 
+1363:     saved_anomaly = np.asarray(
+1364:         validation_ds[
+1365:             "log_chlorophyll_anomaly"
+1366:         ].values
+1367:     )
+1368: 
+1369:     saved_residual_sd = np.asarray(
+1370:         validation_ds[
+1371:             "baseline_residual_log_sd"
+1372:         ].values
+1373:     )
+1374: 
+1375:     saved_r_squared = np.asarray(
+1376:         validation_ds[
+1377:             "residual_additional_harmonic_r_squared"
+1378:         ].values
+1379:     )
+1380: 
+1381:     # Check the weighted development-period residual mean
+1382:     weighted_residual_means = []
+1383: 
+1384:     for lat_index, lon_index in np.argwhere(
+1385:         saved_ecological_mask
+1386:     ):
+1387: 
+1388:         valid = (
+1389:             development_time
+1390:             &
+1391:             np.isfinite(
+1392:                 saved_anomaly[
+1393:                     :,
+1394:                     lat_index,
+1395:                     lon_index
+1396:                 ]
+1397:             )
+1398:         )
+1399: 
+1400:         weighted_residual_means.append(
+1401:             np.average(
+1402:                 saved_anomaly[
+1403:                     valid,
+1404:                     lat_index,
+1405:                     lon_index
+1406:                 ],
+1407:                 weights=valid_overlap[
+1408:                     valid,
+1409:                     lat_index,
+1410:                     lon_index
+1411:                 ]
+1412:             )
+1413:         )
+1414: 
+1415:     weighted_residual_means = np.asarray(
+1416:         weighted_residual_means
+1417:     )
+1418: 
+1419:     validation_checks = {
+1420:         "1058_composites":
+1421:             validation_ds.sizes[
+1422:                 "time"
+1423:             ] == 1058,
+1424: 
+1425:         "248_ecological_cells":
+1426:             int(
+1427:                 saved_ecological_mask.sum()
+1428:             ) == 248,
+1429: 
+1430:         "three_excluded_cells":
+1431:             int(
+1432:                 saved_excluded_mask.sum()
+1433:             ) == 3,
+1434: 
+1435:         "selected_one_harmonic":
+1436:             int(
+1437:                 validation_ds.attrs[
+1438:                     "selected_harmonics"
+1439:                 ]
+1440:             ) == 1,
+1441: 
+1442:         "three_parameters_per_cell":
+1443:             int(
+1444:                 validation_ds.attrs[
+1445:                     "number_baseline_parameters_per_cell"
+1446:                 ]
+1447:             ) == 3,
+1448: 
+1449:         "all_ecological_cells_fitted":
+1450:             bool(
+1451:                 np.isfinite(
+1452:                     saved_residual_sd[
+1453:                         saved_ecological_mask
+1454:                     ]
+1455:                 ).all()
+1456:             ),
+1457: 
+1458:         "positive_baselines":
+1459:             bool(
+1460:                 (
+1461:                     saved_baseline[
+1462:                         :,
+1463:                         saved_ecological_mask
+1464:                     ]
+1465:                     > 0
+1466:                 ).all()
+1467:             ),
+1468: 
+1469:         "valid_confidence_intervals":
+1470:             bool(
+1471:                 (
+1472:                     saved_lower[
+1473:                         :,
+1474:                         saved_ecological_mask
+1475:                     ]
+1476:                     <=
+1477:                     saved_baseline[
+1478:                         :,
+1479:                         saved_ecological_mask
+1480:                     ]
+1481:                 ).all()
+1482:                 and
+1483:                 (
+1484:                     saved_baseline[
+1485:                         :,
+1486:                         saved_ecological_mask
+1487:                     ]
+1488:                     <=
+1489:                     saved_upper[
+1490:                         :,
+1491:                         saved_ecological_mask
+1492:                     ]
+1493:                 ).all()
+1494:             ),
+1495: 
+1496:         "observations_match_anomalies":
+1497:             np.array_equal(
+1498:                 np.isfinite(
+1499:                     saved_observed
+1500:                 ),
+1501:                 np.isfinite(
+1502:                     saved_anomaly
+1503:                 )
+1504:             ),
+1505: 
+1506:         "excluded_cells_missing":
+1507:             (
+1508:                 int(
+1509:                     np.isfinite(
+1510:                         saved_observed[
+1511:                             :,
+1512:                             saved_excluded_mask
+1513:                         ]
+1514:                     ).sum()
+1515:                 ) == 0
+1516:                 and
+1517:                 int(
+1518:                     np.isfinite(
+1519:                         saved_baseline[
+1520:                             :,
+1521:                             saved_excluded_mask
+1522:                         ]
+1523:                     ).sum()
+1524:                 ) == 0
+1525:                 and
+1526:                 int(
+1527:                     np.isfinite(
+1528:                         saved_anomaly[
+1529:                             :,
+1530:                             saved_excluded_mask
+1531:                         ]
+1532:                     ).sum()
+1533:                 ) == 0
+1534:             ),
+1535: 
+1536:         "development_weighted_residual_mean_zero":
+1537:             bool(
+1538:                 np.nanmax(
+1539:                     np.abs(
+1540:                         weighted_residual_means
+1541:                     )
+1542:                 ) < 1e-5
+1543:             ),
+1544: 
+1545:         "residual_diagnostics_complete":
+1546:             int(
+1547:                 np.isfinite(
+1548:                     saved_r_squared[
+1549:                         saved_ecological_mask
+1550:                     ]
+1551:                 ).sum()
+1552:             ) == 248,
+1553: 
+1554:         "cell_diagnostics_complete":
+1555:             len(
+1556:                 pd.read_csv(
+1557:                     cell_diagnostics_file
+1558:                 )
+1559:             ) == 251,
+1560: 
+1561:         "one_se_selection_recorded":
+1562:             int(
+1563:                 pd.read_csv(
+1564:                     one_se_selection_file
+1565:                 ).loc[
+1566:                     lambda frame:
+1567:                         frame[
+1568:                             "selected_by_one_se_rule"
+1569:                         ],
+1570:                     "harmonics"
+1571:                 ].iloc[0]
+1572:             ) == 1
+1573:     }
+1574: 
+1575:     print("\nFINAL STEP 6A VALIDATION")
+1576:     print("-" * 70)
+1577: 
+1578:     for name, passed in validation_checks.items():
+1579:         print(
+1580:             name,
+1581:             "—",
+1582:             "PASS" if bool(passed) else "FAIL"
+1583:         )
+1584: 
+1585:     r_squared_values = (
+1586:         saved_r_squared[
+1587:             saved_ecological_mask
+1588:         ]
+1589:     )
+1590: 
+1591:     print("\nFinal baseline diagnostics")
+1592:     print(
+1593:         "Selected harmonics:",
+1594:         validation_ds.attrs[
+1595:             "selected_harmonics"
+1596:         ]
+1597:     )
+1598:     print(
+1599:         "Maximum absolute weighted development "
+1600:         "residual mean:",
+1601:         round(
+1602:             float(
+1603:                 np.max(
+1604:                     np.abs(
+1605:                         weighted_residual_means
+1606:                     )
+1607:                 )
+1608:             ),
+1609:             8
+1610:         )
+1611:     )
+1612:     print(
+1613:         "Median additional-harmonic residual R-squared:",
+1614:         round(
+1615:             float(
+1616:                 np.nanmedian(
+1617:                     r_squared_values
+1618:                 )
+1619:             ),
+1620:             4
+1621:         )
+1622:     )
+1623:     print(
+1624:         "90th-percentile additional-harmonic "
+1625:         "residual R-squared:",
+1626:         round(
+1627:             float(
+1628:                 np.nanpercentile(
+1629:                     r_squared_values,
+1630:                     90
+1631:                 )
+1632:             ),
+1633:             4
+1634:         )
+1635:     )
+1636:     print(
+1637:         "Maximum additional-harmonic residual "
+1638:         "R-squared:",
+1639:         round(
+1640:             float(
+1641:                 np.nanmax(
+1642:                     r_squared_values
+1643:                 )
+1644:             ),
+1645:             4
+1646:         )
+1647:     )
+1648:     print(
+1649:         "Completely missing corridor composites:",
+1650:         int(
+1651:             np.isnan(
+1652:                 validation_ds[
+1653:                     "corridor_log_chlorophyll_anomaly"
+1654:                 ].values
+1655:             ).sum()
+1656:         )
+1657:     )
+1658: 
+1659:     if not all(
+1660:         bool(value)
+1661:         for value
+1662:         in validation_checks.values()
+1663:     ):
+1664:         raise ValueError(
+1665:             "Final one-harmonic baseline "
+1666:             "validation failed."
+1667:         )
+1668: 
+1669: print(
+1670:     "\nSTEP 6A.2 PASSED: the final parsimonious "
+1671:     "one-harmonic Chlorophyll-a baseline and anomaly "
+1672:     "dataset are valid."
+1673: )

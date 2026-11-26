@@ -1,0 +1,1309 @@
+{
+  "step": "3.3B",
+  "reviewer_comment": "Reviewer 1, Comment 7",
+  "purpose": "Transparent common-sample benchmark comparisons for the original open-loop M0 and observation-initialized relaxation.",
+  "previous_validation": {
+    "path": "/content/gdrive/MyDrive/HAZADV_Revision/Documentation/Step_3_3A_Validation_Record.json",
+    "sha256": "2199d223de1ce593030086a8d4035cac751ee40ee4103766660dcbbcf37ff74b",
+    "checks_passed": 322,
+    "checks_failed": 0
+  },
+  "original_models_refitted": false,
+  "original_files_modified": false,
+  "new_parameter_estimation": "Cell-specific development mean anomaly calculated as a simple benchmark; no new ODE parameter estimation.",
+  "development_period": "2003-2020",
+  "independent_period": "2021-2025",
+  "response": "Log Chlorophyll-a anomaly",
+  "observation_weights": "Original archived coverage weights",
+  "seasonal_reference": "Original historical B1 seasonal baseline",
+  "primary_gap_days": 24,
+  "gap_sensitivity_days": [
+    8,
+    24,
+    48
+  ],
+  "preceding_observation_rule": "Most recent eligible observation from the same cell whose composite end precedes the target composite start.",
+  "initialization_rule": "Treat preceding composite log anomaly as an approximate state at its assigned composite midpoint.",
+  "daily_time_convention": "Daily state values are evaluated at calendar-day midpoints for the observation-initialized diagnostic.",
+  "composite_prediction_rule": "Arithmetic mean of analytical daily log-anomaly predictions across the inclusive target composite interval.",
+  "operational_forecasting_limitation": "Chronological composite availability is enforced, but actual satellite product publication latency is unknown.",
+  "minimum_cell_summary_observations": 20,
+  "cell_summary_threshold_purpose": "Descriptive safeguard only; all eligible observations remain in pooled analyses.",
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "xarray": "2025.12.0"
+  },
+  "source_files": {
+    "archived_predictions": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/deterministic_ode_predictions_2003_2025.nc",
+      "sha256": "b48d83fcae3cea2593b831e762b157bbc5896fe6b32584d3a8f0ab394c053b15",
+      "size_bytes": 16474744
+    },
+    "original_forcing": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/ode_forcing_observations_2003_2025.nc",
+      "sha256": "28318739fdeb75ee6f4b6dcda7425a5029c8ccad72ad9824ee5400435d469ddf",
+      "size_bytes": 80063878
+    },
+    "original_parameters": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Cell_Parameters.csv",
+      "sha256": "6b0cdb9bb8a6e729f34c04842eab0d529207b6fcf50f5ff07082d48e36665c0f",
+      "size_bytes": 32627
+    },
+    "original_performance": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Performance.csv",
+      "sha256": "a2999ce41b112644b72873843c5c020b871e735211bba8a4e0a14e628b787809",
+      "size_bytes": 319665
+    },
+    "cross_validation_folds": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Folds.csv",
+      "sha256": "c0408f8484c98ca4ebd06cdc145b504122a1fe47e66d9c926121278bc2077797",
+      "size_bytes": 3244
+    },
+    "cross_validation_summary": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Summary.csv",
+      "sha256": "a3a07f3b95e251a3fb2c2091e9dab4b18a55a6416fc71484a7b198294266cd3e",
+      "size_bytes": 913
+    },
+    "reconstructed_baselines": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Analysis_Data/Step_1_4A_Alternative_Chlorophyll_Baselines_2003_2025.nc",
+      "sha256": "6087242c1d61483effad48a6a27ea850a5a2c922c3b338f39a749a9b5e170bc6",
+      "size_bytes": 15219009
+    }
+  },
+  "output_files": {
+    "Step_3_3_Open_Loop_Benchmark_Performance.csv": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_3_3_Open_Loop_Benchmark_Performance.csv",
+      "rows": 9,
+      "columns": 16,
+      "size_bytes": 1988,
+      "sha256": "da5a3a63ab75bf48c0fb99cd66cb3577f36771d534313b027b94b103c9c0eb3d"
+    },
+    "Step_3_3_Short_Horizon_Benchmark_Performance.csv": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_3_3_Short_Horizon_Benchmark_Performance.csv",
+      "rows": 9,
+      "columns": 17,
+      "size_bytes": 1981,
+      "sha256": "f43004666a6ff38b88d80f88e1eb387d94096c65abdec3bea1afc2e0c0f51f3f"
+    },
+    "Step_3_3_Prediction_Gap_Sensitivity.csv": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_3_3_Prediction_Gap_Sensitivity.csv",
+      "rows": 27,
+      "columns": 17,
+      "size_bytes": 5536,
+      "sha256": "c3c76f5ee9baeee81e8e12a58d875c1af047b26df321ad2b948059c4b715f858"
+    },
+    "Step_3_3_Cell_Level_Benchmark_Skill.csv": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_3_3_Cell_Level_Benchmark_Skill.csv",
+      "rows": 4464,
+      "columns": 23,
+      "size_bytes": 1088008,
+      "sha256": "66c9fdaa7bdf2801235c49e2e3103446a937b4143fdae3dd90727bf436e1ac52"
+    },
+    "Step_3_3_Cell_Level_Skill_Summary.csv": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_3_3_Cell_Level_Skill_Summary.csv",
+      "rows": 18,
+      "columns": 17,
+      "size_bytes": 3028,
+      "sha256": "02258be2f0d28f5255a0696b72e90226839c8242215c6befdccdd3538584ac0f"
+    },
+    "Step_3_3_Short_Horizon_Sample_Accounting.csv": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Results/Tables/Step_3_3_Short_Horizon_Sample_Accounting.csv",
+      "rows": 9,
+      "columns": 16,
+      "size_bytes": 1395,
+      "sha256": "f7512242e8ba733afa5cbd35afbe468a852d9e8db4047025164b97f9f4826fa5"
+    }
+  },
+  "open_loop_diagnostics": {
+    "maximum_absolute_m0_prediction": 0.00021293843747116625,
+    "median_absolute_m0_prediction": 3.582002318580635e-05,
+    "weighted_mean_absolute_m0_prediction": 4.3234273190531916e-05,
+    "maximum_absolute_development_mean": 1.3159492107843999e-09
+  },
+  "short_horizon_diagnostics": {
+    "primary_gap_days": 24,
+    "primary_observations": 28929,
+    "minimum_prediction_gap_days": 6.5,
+    "median_prediction_gap_days": 8.0,
+    "maximum_prediction_gap_days": 24.0,
+    "minimum_relaxation_factor": 2.010639909702013e-05,
+    "q1_relaxation_factor": 0.9238088081147295,
+    "median_relaxation_factor": 0.9906632791079213,
+    "q3_relaxation_factor": 0.99196393822349,
+    "maximum_relaxation_factor": 0.9933777742577394,
+    "maximum_scalar_verification_difference": 1.1102230246251565e-16
+  },
+  "number_checks": 232,
+  "checks_passed": 232,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "check": "Step 3.3A validation record exists",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/HAZADV_Revision/Documentation/Step_3_3A_Validation_Record.json"
+    },
+    {
+      "check": "Step 3.3A completed successfully",
+      "passed": true,
+      "details": {
+        "passed": 322,
+        "failed": 0
+      }
+    },
+    {
+      "check": "Step 3.3A did not refit original models",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Step 3.3A did not modify original files",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Verified source still exists: archived_predictions",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/deterministic_ode_predictions_2003_2025.nc"
+    },
+    {
+      "check": "Source checksum unchanged: archived_predictions",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Verified source still exists: original_forcing",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/ode_forcing_observations_2003_2025.nc"
+    },
+    {
+      "check": "Source checksum unchanged: original_forcing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Verified source still exists: original_parameters",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Cell_Parameters.csv"
+    },
+    {
+      "check": "Source checksum unchanged: original_parameters",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Verified source still exists: original_performance",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Performance.csv"
+    },
+    {
+      "check": "Source checksum unchanged: original_performance",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Verified source still exists: cross_validation_folds",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Folds.csv"
+    },
+    {
+      "check": "Source checksum unchanged: cross_validation_folds",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Verified source still exists: cross_validation_summary",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Summary.csv"
+    },
+    {
+      "check": "Source checksum unchanged: cross_validation_summary",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Verified source still exists: reconstructed_baselines",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/HAZADV_Revision/Analysis_Data/Step_1_4A_Alternative_Chlorophyll_Baselines_2003_2025.nc"
+    },
+    {
+      "check": "Source checksum unchanged: reconstructed_baselines",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived model is M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction dataset has expected dimensions",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction-forcing alignment: daily_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction-forcing alignment: composite_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction-forcing alignment: composite_start",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction-forcing alignment: composite_end",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction-forcing alignment: lat",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction-forcing alignment: lon",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Exactly 248 ecological cells",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Flattened observation dimensions correct",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Weights and predictions aligned",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All fitted relaxation rates positive and finite",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Half-lives agree with relaxation rates",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All observation weights valid",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Finite observations correspond to positive weights",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original M0 predictions finite",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite dates strictly increasing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite intervals have positive duration",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite intervals do not overlap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Daily index mapping is consistent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development and validation periods partition time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development sample = 124092",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent sample = 32245",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent MHW sample = 10400",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent non-MHW sample = 21845",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Environmental conditions partition independent sample",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Every cell has positive development weight",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development mean anomaly finite in every cell",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development mean remains fixed through time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Open-loop table contains nine rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Open-loop common counts: All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Open-loop common weights: All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Open-loop common counts: MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Open-loop common weights: MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Open-loop common counts: Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Open-loop common weights: Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original independent M0 RMSE reproduced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original independent M0 R-squared reproduced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All preceding indices are strictly earlier",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All preceding observations are eligible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding intervals end before target starts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Most recent preceding observations independently verified",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All available prediction gaps positive",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Persistence equals preceding observed anomaly",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Persistence finite mask matches available sources",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Daily timestamps are calendar-day starts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Observation-initialized M0 predictions finite",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All average relaxation factors within (0, 1]",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Relaxation cannot increase anomaly magnitude",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Relaxation retains preceding anomaly sign",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Observation-initialized M0 equals persistence times decay",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent scalar relaxation verification",
+      "passed": true,
+      "details": {
+        "verified_predictions": 250,
+        "maximum_difference": 1.1102230246251565e-16
+      }
+    },
+    {
+      "check": "8-day sample nested within 24-day sample",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "24-day sample nested within 48-day sample",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Nonempty short-horizon sample: 8 days",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon targets restricted to validation: 8",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 8 days, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 8 days, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 8 days, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Nonempty short-horizon sample: 24 days",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon targets restricted to validation: 24",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 24 days, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 24 days, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 24 days, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Nonempty short-horizon sample: 48 days",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon targets restricted to validation: 48",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 48 days, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 48 days, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Common predictions finite: 48 days, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 8, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 8, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 8, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 8, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 8, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 8, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 24, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 24, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 24, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 24, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 24, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 24, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 48, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 48, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 48, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 48, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon sample accounting: 48, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Preceding source period accounting: 48, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Gap sensitivity table contains 27 rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Primary short-horizon table contains nine rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 8, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 8, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 8, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 8, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 8, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 8, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 24, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 24, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 24, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 24, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 24, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 24, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 48, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 48, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 48, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 48, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common counts: 48, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Short-horizon common weights: 48, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell-specific performance row count correct",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell-specific model comparisons use common counts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, All composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, All composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, All composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, All composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, All composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, All composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, All composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, All composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, All composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, All composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, Non-MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, Non-MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, Non-MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, Non-MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, Non-MHW composites, DM",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Open-loop, Non-MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Open-loop, Non-MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Open-loop, Non-MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Open-loop, Non-MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Open-loop, Non-MHW composites, M0-OL",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, All composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, All composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, All composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, All composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, All composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, All composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, All composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, All composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, All composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, All composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, All composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, Non-MHW composites, SR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, Non-MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, Non-MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, Non-MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, Non-MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, Non-MHW composites, AP",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell counts reproduce pooled sample: Short-horizon, Non-MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell weights reproduce pooled weight: Short-horizon, Non-MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mse reproduces pooled metric: Short-horizon, Non-MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell mae reproduces pooled metric: Short-horizon, Non-MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell bias reproduces pooled metric: Short-horizon, Non-MHW composites, M0-OI",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell-level skill summary contains 18 rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell-level skill classifications account for all cells",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original source unchanged after analysis: archived_predictions",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original source unchanged after analysis: original_forcing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original source unchanged after analysis: original_parameters",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original source unchanged after analysis: original_performance",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original source unchanged after analysis: cross_validation_folds",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original source unchanged after analysis: cross_validation_summary",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original source unchanged after analysis: reconstructed_baselines",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Saved table row count verified: Step_3_3_Open_Loop_Benchmark_Performance.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Saved table row count verified: Step_3_3_Short_Horizon_Benchmark_Performance.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Saved table row count verified: Step_3_3_Prediction_Gap_Sensitivity.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Saved table row count verified: Step_3_3_Cell_Level_Benchmark_Skill.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Saved table row count verified: Step_3_3_Cell_Level_Skill_Summary.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Saved table row count verified: Step_3_3_Short_Horizon_Sample_Accounting.csv",
+      "passed": true,
+      "details": null
+    }
+  ]
+}

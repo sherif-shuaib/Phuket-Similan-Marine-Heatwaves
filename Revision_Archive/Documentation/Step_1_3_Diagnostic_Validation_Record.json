@@ -1,0 +1,89 @@
+{
+    "revision_step": "1.3",
+    "reviewer": "Reviewer 1",
+    "major_comment": 6,
+    "development_period": "2003-2020",
+    "independent_period": "2021-2025",
+    "minimum_valid_overlap": 0.5,
+    "mhw_overlap_definition": "At least one validated local MHW day within the composite interval",
+    "original_baseline_observations": 124092,
+    "original_baseline_mhw_overlapping_observations": 24240,
+    "original_baseline_non_mhw_observations": 99852,
+    "original_baseline_mhw_overlap_pct": 19.53389420752345,
+    "original_ecological_cells": 248,
+    "cells_eligible_after_mhw_exclusion": 248,
+    "depth_groups": {
+        "All ecological cells": 248,
+        "Shallow (<=50 m)": 66,
+        "Shelf (>50-200 m)": 150,
+        "Deep (>200 m)": 32
+    },
+    "season_definition": {
+        "Northeast monsoon": [
+            12,
+            1,
+            2
+        ],
+        "Pre-monsoon": [
+            3,
+            4
+        ],
+        "Southwest monsoon": [
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "Post-monsoon": [
+            10,
+            11
+        ]
+    },
+    "residual_definition": "log(observed Chlorophyll-a / original baseline)",
+    "residual_weighting": "Valid-overlap fraction",
+    "monthly_assignment": "Month of composite time coordinate",
+    "spatial_summary": "Median and interquartile range of cell-level metrics",
+    "maximum_residual_reconstruction_difference": 1.489460506043372e-07,
+    "maximum_training_rmse_reconstruction_difference": 1.966598284219856e-08,
+    "validation_checks": {
+        "1058_composites": true,
+        "248_ecological_cells": true,
+        "quality_masks_agree": true,
+        "development_counts_agree": true,
+        "observations_match_quality_mask": true,
+        "residuals_match_quality_mask": true,
+        "monthly_counts_reconcile": true,
+        "seasonal_counts_reconcile": true,
+        "monthly_mhw_counts_reconcile": true,
+        "seasonal_mhw_counts_reconcile": true,
+        "cell_sampling_has_248_rows": true,
+        "cell_performance_has_496_rows": true,
+        "development_performance_counts_reconcile": true,
+        "independent_performance_counts_reconcile": true,
+        "original_training_rmse_reproduced": true
+    },
+    "original_files_modified": false,
+    "new_models_fitted": false,
+    "input_files": [
+        "/content/drive/MyDrive/Phuket_Similan_Data/Analysis_Data/chlorophyll_seasonal_baseline_anomalies_2003_2025.nc",
+        "/content/drive/MyDrive/Phuket_Similan_Data/Harmonized_Data/modis_chlorophyll_common_grid_2003_2025.nc",
+        "/content/drive/MyDrive/Phuket_Similan_Data/Analysis_Data/ode_forcing_observations_2003_2025.nc",
+        "/content/drive/MyDrive/Phuket_Similan_Data/Harmonized_Data/phuket_similan_common_grid.nc",
+        "/content/drive/MyDrive/Phuket_Similan_Data/Results/Tables/Chlorophyll_Baseline_Cell_Diagnostics.csv"
+    ],
+    "output_tables": [
+        "Step_1_3_Monthly_MHW_Sampling.csv",
+        "Step_1_3_Seasonal_MHW_Sampling.csv",
+        "Step_1_3_Cell_MHW_Sampling.csv",
+        "Step_1_3_Monthly_Residual_Diagnostics.csv",
+        "Step_1_3_Seasonal_Residual_Diagnostics.csv",
+        "Step_1_3_Cell_Baseline_Performance.csv",
+        "Step_1_3_Depth_Baseline_Performance.csv"
+    ],
+    "output_figures": [
+        "Step_1_3_Monthly_Sampling_Availability.png",
+        "Step_1_3_Monthly_Non_MHW_Residuals.png",
+        "Step_1_3_Depth_Baseline_Performance.png"
+    ]
+}

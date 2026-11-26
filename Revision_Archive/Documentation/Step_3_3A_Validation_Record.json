@@ -1,0 +1,2119 @@
+{
+  "step": "3.3A",
+  "purpose": "Verification of archived ODE inputs and original results before new benchmark comparisons.",
+  "original_models_refitted": false,
+  "original_files_modified": false,
+  "number_checks": 322,
+  "checks_passed": 322,
+  "checks_failed": 0,
+  "source_files": {
+    "archived_predictions": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/deterministic_ode_predictions_2003_2025.nc",
+      "size_bytes": 16474744,
+      "sha256": "b48d83fcae3cea2593b831e762b157bbc5896fe6b32584d3a8f0ab394c053b15"
+    },
+    "original_forcing": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/ode_forcing_observations_2003_2025.nc",
+      "size_bytes": 80063878,
+      "sha256": "28318739fdeb75ee6f4b6dcda7425a5029c8ccad72ad9824ee5400435d469ddf"
+    },
+    "original_parameters": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Cell_Parameters.csv",
+      "size_bytes": 32627,
+      "sha256": "6b0cdb9bb8a6e729f34c04842eab0d529207b6fcf50f5ff07082d48e36665c0f"
+    },
+    "original_performance": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Performance.csv",
+      "size_bytes": 319665,
+      "sha256": "a2999ce41b112644b72873843c5c020b871e735211bba8a4e0a14e628b787809"
+    },
+    "cross_validation_folds": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Folds.csv",
+      "size_bytes": 3244,
+      "sha256": "c0408f8484c98ca4ebd06cdc145b504122a1fe47e66d9c926121278bc2077797"
+    },
+    "cross_validation_summary": {
+      "path": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Summary.csv",
+      "size_bytes": 913,
+      "sha256": "a3a07f3b95e251a3fb2c2091e9dab4b18a55a6416fc71484a7b198294266cd3e"
+    },
+    "reconstructed_baselines": {
+      "path": "/content/gdrive/MyDrive/HAZADV_Revision/Analysis_Data/Step_1_4A_Alternative_Chlorophyll_Baselines_2003_2025.nc",
+      "size_bytes": 15219009,
+      "sha256": "6087242c1d61483effad48a6a27ea850a5a2c922c3b338f39a749a9b5e170bc6"
+    }
+  },
+  "diagnostics": {
+    "baseline_verification": {
+      "baseline_variable": "seasonal_baseline_chlor_a",
+      "baseline_model": "B1",
+      "maximum_absolute_difference": 0.0
+    },
+    "observed_anomaly_max_difference": 1.489460506043372e-07,
+    "parameter_bounds": {
+      "lower_bound_cells": 30,
+      "upper_bound_cells": 127,
+      "interior_cells": 91,
+      "either_bound_cells": 157,
+      "either_bound_percentage": 63.306451612903224
+    },
+    "m0_trajectory": {
+      "maximum_daily_reconstruction_difference": 1.989271982694163e-07,
+      "maximum_composite_reconstruction_difference": 5.187662743821875e-08,
+      "maximum_absolute_anomaly_at_validation_start": 0.00021364677053178384,
+      "maximum_absolute_independent_composite_anomaly": 0.00021293843747116625
+    },
+    "cross_validation_accounting": [
+      {
+        "model": "M0",
+        "full_holdout_observations": 124092,
+        "expected_eligible_observations": 124054,
+        "observations_excluded_by_eligibility": 38,
+        "archived_cv_observations": 124054,
+        "additional_excluded_observations": 0
+      },
+      {
+        "model": "M1",
+        "full_holdout_observations": 124092,
+        "expected_eligible_observations": 124054,
+        "observations_excluded_by_eligibility": 38,
+        "archived_cv_observations": 124054,
+        "additional_excluded_observations": 0
+      },
+      {
+        "model": "M2",
+        "full_holdout_observations": 124092,
+        "expected_eligible_observations": 124054,
+        "observations_excluded_by_eligibility": 38,
+        "archived_cv_observations": 124054,
+        "additional_excluded_observations": 0
+      },
+      {
+        "model": "M3",
+        "full_holdout_observations": 124092,
+        "expected_eligible_observations": 124054,
+        "observations_excluded_by_eligibility": 38,
+        "archived_cv_observations": 124054,
+        "additional_excluded_observations": 0
+      }
+    ],
+    "model_selection": {
+      "best_mean_rmse_model": "M0",
+      "selection_threshold": 0.429108656999346,
+      "models_within_one_se": [
+        "M0",
+        "M1",
+        "M3"
+      ],
+      "selected_model": "M0"
+    }
+  },
+  "checks": [
+    {
+      "check": "Required file exists: archived_predictions",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/deterministic_ode_predictions_2003_2025.nc"
+    },
+    {
+      "check": "Required file exists: original_forcing",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Analysis_Data/ode_forcing_observations_2003_2025.nc"
+    },
+    {
+      "check": "Required file exists: original_parameters",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Cell_Parameters.csv"
+    },
+    {
+      "check": "Required file exists: original_performance",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Selected_Model_Performance.csv"
+    },
+    {
+      "check": "Required file exists: cross_validation_folds",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Folds.csv"
+    },
+    {
+      "check": "Required file exists: cross_validation_summary",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/Phuket_Similan_Data/Results/Tables/ODE_Candidate_Model_Cross_Validation_Summary.csv"
+    },
+    {
+      "check": "Required file exists: reconstructed_baselines",
+      "passed": true,
+      "details": "/content/gdrive/MyDrive/HAZADV_Revision/Analysis_Data/Step_1_4A_Alternative_Chlorophyll_Baselines_2003_2025.nc"
+    },
+    {
+      "check": "Reconstructed baseline has composite_time dimension",
+      "passed": true,
+      "details": {
+        "model": 3,
+        "composite_time": 1058,
+        "lat": 15,
+        "lon": 19,
+        "coefficient": 7
+      }
+    },
+    {
+      "check": "Reconstructed baseline contains 1058 composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reconstructed seasonal baseline variable exists",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction dataset: recovery_half_life_days exists",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction dataset: recovery_half_life_days is numerical",
+      "passed": true,
+      "details": {
+        "variable": "recovery_half_life_days",
+        "dtype": "float32"
+      }
+    },
+    {
+      "check": "Prediction dataset: composite_mhw_days exists",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction dataset: composite_mhw_days is numerical",
+      "passed": true,
+      "details": {
+        "variable": "composite_mhw_days",
+        "dtype": "int8"
+      }
+    },
+    {
+      "check": "Forcing dataset: composite_mhw_days exists",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing dataset: composite_mhw_days is numerical",
+      "passed": true,
+      "details": {
+        "variable": "composite_mhw_days",
+        "dtype": "int8"
+      }
+    },
+    {
+      "check": "Reconstructed baseline dataset: composite_mhw_days exists",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reconstructed baseline dataset: composite_mhw_days is numerical",
+      "passed": true,
+      "details": {
+        "variable": "composite_mhw_days",
+        "dtype": "float64"
+      }
+    },
+    {
+      "check": "Prediction dimension: daily_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing dimension: daily_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction dimension: composite_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing dimension: composite_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction dimension: lat",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing dimension: lat",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction dimension: lon",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing dimension: lon",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: predicted_daily_log_chlorophyll_anomaly",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: predicted_composite_log_chlorophyll_anomaly",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: observed_log_chlorophyll_anomaly",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: observed_chlor_a",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: seasonal_baseline_chlor_a",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: observation_weight",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: composite_mhw_days",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: development_period",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: independent_validation_period",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: ecological_analysis_mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: lambda_per_day",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: recovery_half_life_days",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: initial_log_anomaly",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction variable exists: fit_success",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing variable exists: daily_start_index",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing variable exists: daily_end_index",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing variable exists: composite_day_count",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Forcing variable exists: observation_quality_mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived selected model is M0",
+      "passed": true,
+      "details": "M0"
+    },
+    {
+      "check": "Coordinate agreement: daily_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Coordinate agreement: composite_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Coordinate agreement: composite_start",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Coordinate agreement: composite_end",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Coordinate agreement: lat",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Coordinate agreement: lon",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite timestamps strictly increasing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Daily timestamps strictly increasing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Daily timestamps separated by one day",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite intervals have positive duration",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite daily indices partition the full period",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite day counts agree with index mapping",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite start dates agree with daily indices",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Composite end dates agree with daily indices",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development contains 828 composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent validation contains 230 composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development and validation do not overlap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All composites assigned to one period",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development dates are 2003–2020",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent dates are 2021–2025",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Exactly 248 eligible ecological cells",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All eligible ecological cells fitted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: observed_log_chlorophyll_anomaly: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058,
+          15,
+          19
+        ],
+        "second": [
+          1058,
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: observed_log_chlorophyll_anomaly: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: observed_log_chlorophyll_anomaly: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Prediction versus forcing: observed_chlor_a: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058,
+          15,
+          19
+        ],
+        "second": [
+          1058,
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: observed_chlor_a: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: observed_chlor_a: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Prediction versus forcing: seasonal_baseline_chlor_a: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058,
+          15,
+          19
+        ],
+        "second": [
+          1058,
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: seasonal_baseline_chlor_a: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: seasonal_baseline_chlor_a: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Prediction versus forcing: observation_weight: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058,
+          15,
+          19
+        ],
+        "second": [
+          1058,
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: observation_weight: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: observation_weight: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Prediction versus forcing: composite_mhw_days: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058,
+          15,
+          19
+        ],
+        "second": [
+          1058,
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: composite_mhw_days: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: composite_mhw_days: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Prediction versus forcing: development_period: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058
+        ],
+        "second": [
+          1058
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: development_period: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: development_period: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Prediction versus forcing: independent_validation_period: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058
+        ],
+        "second": [
+          1058
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: independent_validation_period: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: independent_validation_period: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Prediction versus forcing: ecological_analysis_mask: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          15,
+          19
+        ],
+        "second": [
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "check": "Prediction versus forcing: ecological_analysis_mask: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Prediction versus forcing: ecological_analysis_mask: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Observation weights finite",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Observation weights within [0, 1]",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Finite responses correspond to positive weights",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Eligible observations agree with quality mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived predictions finite for eligible cells",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Development observation count = 124092",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent observation count = 32245",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent MHW observation count = 10400",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent non-MHW observation count = 21845",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Independent MHW and non-MHW partition sample",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reconstructed baseline variable identified",
+      "passed": true,
+      "details": {
+        "available_variables": [
+          "seasonal_baseline_chlor_a",
+          "seasonal_baseline_log",
+          "log_chlorophyll_anomaly",
+          "chlorophyll_baseline_ratio",
+          "percentage_chlorophyll_anomaly",
+          "baseline_coefficients",
+          "training_observation_count",
+          "training_year_count",
+          "training_weighted_log_rmse",
+          "chlor_a_observed",
+          "valid_overlap_fraction",
+          "observation_quality_mask",
+          "composite_mhw_days",
+          "local_mhw_overlap_mask",
+          "ecological_analysis_mask",
+          "mean_water_depth",
+          "ocean_area",
+          "development_period_mask",
+          "independent_period_mask"
+        ]
+      }
+    },
+    {
+      "check": "B1 exists in reconstructed baseline dataset",
+      "passed": true,
+      "details": [
+        "B1",
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "check": "B1 coordinate agreement: composite_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "B1 coordinate agreement: lat",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "B1 coordinate agreement: lon",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original ODE baseline versus reconstructed B1: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058,
+          248
+        ],
+        "second": [
+          1058,
+          248
+        ]
+      }
+    },
+    {
+      "check": "Original ODE baseline versus reconstructed B1: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original ODE baseline versus reconstructed B1: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-06,
+        "relative_tolerance": 1e-05
+      }
+    },
+    {
+      "check": "Observed Chlorophyll-a positive on eligible sample",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "B1 positive on eligible sample",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Observed log anomaly reconstruction: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          156337
+        ],
+        "second": [
+          156337
+        ]
+      }
+    },
+    {
+      "check": "Observed log anomaly reconstruction: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Observed log anomaly reconstruction: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 1.489460506043372e-07,
+        "absolute_tolerance": 2e-06,
+        "relative_tolerance": 1e-05
+      }
+    },
+    {
+      "check": "Parameter table contains 248 rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All parameter rows belong to M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell indices unique",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cell indices cover 0–247",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Parameter latitude alignment: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          248
+        ],
+        "second": [
+          248
+        ]
+      }
+    },
+    {
+      "check": "Parameter latitude alignment: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Parameter latitude alignment: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 0.0,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Parameter longitude alignment: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          248
+        ],
+        "second": [
+          248
+        ]
+      }
+    },
+    {
+      "check": "Parameter longitude alignment: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Parameter longitude alignment: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 1.4210854715202004e-14,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "All fitted relaxation rates positive",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Half-life versus fitted relaxation rate: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          248
+        ],
+        "second": [
+          248
+        ]
+      }
+    },
+    {
+      "check": "Half-life versus fitted relaxation rate: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Half-life versus fitted relaxation rate: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 6.718892109347507e-11,
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Half-lives within original bounds",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Initial anomalies within original bounds",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: lambda_per_day: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          248
+        ],
+        "second": [
+          248
+        ]
+      }
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: lambda_per_day: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: lambda_per_day: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 1.2806936178222372e-08,
+        "absolute_tolerance": 1e-06,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: recovery_half_life_days: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          248
+        ],
+        "second": [
+          248
+        ]
+      }
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: recovery_half_life_days: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: recovery_half_life_days: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 3.034537007806648e-05,
+        "absolute_tolerance": 1e-06,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: initial_log_anomaly: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          248
+        ],
+        "second": [
+          248
+        ]
+      }
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: initial_log_anomaly: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Parameter CSV versus NetCDF: initial_log_anomaly: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 1.8828424419581324e-07,
+        "absolute_tolerance": 1e-06,
+        "relative_tolerance": 1e-06
+      }
+    },
+    {
+      "check": "Analytical M0 versus archived daily predictions: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          8401,
+          248
+        ],
+        "second": [
+          8401,
+          248
+        ]
+      }
+    },
+    {
+      "check": "Analytical M0 versus archived daily predictions: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Analytical M0 versus archived daily predictions: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 1.989271982694163e-07,
+        "absolute_tolerance": 2e-06,
+        "relative_tolerance": 1e-05
+      }
+    },
+    {
+      "check": "Analytical M0 versus archived composite predictions: matching shape",
+      "passed": true,
+      "details": {
+        "first": [
+          1058,
+          248
+        ],
+        "second": [
+          1058,
+          248
+        ]
+      }
+    },
+    {
+      "check": "Analytical M0 versus archived composite predictions: matching finite-value mask",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Analytical M0 versus archived composite predictions: numerical agreement",
+      "passed": true,
+      "details": {
+        "maximum_absolute_difference": 5.187662743821875e-08,
+        "absolute_tolerance": 2e-06,
+        "relative_tolerance": 1e-05
+      }
+    },
+    {
+      "check": "Six archived corridor-pooled performance rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived row: Development 2003-2020, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reproduce n_observations: Development 2003-2020, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 124092,
+        "archived": 124092.0
+      }
+    },
+    {
+      "check": "Reproduce weight_sum: Development 2003-2020, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 120703.33924233913,
+        "archived": 120703.33924233912
+      }
+    },
+    {
+      "check": "Reproduce rmse: Development 2003-2020, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.3561452280645962,
+        "archived": 0.3561452280649591
+      }
+    },
+    {
+      "check": "Reproduce mae: Development 2003-2020, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.273879582031547,
+        "archived": 0.2738795820300729
+      }
+    },
+    {
+      "check": "Reproduce bias: Development 2003-2020, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.0077607254348202055,
+        "archived": 0.0077607254355949
+      }
+    },
+    {
+      "check": "Reproduce correlation: Development 2003-2020, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.06901496044683643,
+        "archived": 0.0690149604161758
+      }
+    },
+    {
+      "check": "Reproduce r_squared: Development 2003-2020, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.004230167207698532,
+        "archived": 0.0042301672056692
+      }
+    },
+    {
+      "check": "Unique archived row: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reproduce n_observations: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 24240,
+        "archived": 24240.0
+      }
+    },
+    {
+      "check": "Reproduce weight_sum: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 23637.049363553524,
+        "archived": 23637.049363553524
+      }
+    },
+    {
+      "check": "Reproduce rmse: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.313806155926234,
+        "archived": 0.3138061559261197
+      }
+    },
+    {
+      "check": "Reproduce mae: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.24188527804382096,
+        "archived": 0.2418852780380738
+      }
+    },
+    {
+      "check": "Reproduce bias: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.007354638302729398,
+        "archived": 0.0073546383050244
+      }
+    },
+    {
+      "check": "Reproduce correlation: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.08727574177389602,
+        "archived": 0.08727574182121
+      }
+    },
+    {
+      "check": "Reproduce r_squared: Development 2003-2020, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.0070128095346592145,
+        "archived": 0.007012809535382
+      }
+    },
+    {
+      "check": "Unique archived row: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reproduce n_observations: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 99852,
+        "archived": 99852.0
+      }
+    },
+    {
+      "check": "Reproduce weight_sum: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 97066.28987878561,
+        "archived": 97066.2898787856
+      }
+    },
+    {
+      "check": "Reproduce rmse: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.3657140161029801,
+        "archived": 0.3657140161034435
+      }
+    },
+    {
+      "check": "Reproduce mae: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.28167065907440925,
+        "archived": 0.2816706590739757
+      }
+    },
+    {
+      "check": "Reproduce bias: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.007859613541073356,
+        "archived": 0.0078596135414778
+      }
+    },
+    {
+      "check": "Reproduce correlation: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.06589219708848108,
+        "archived": 0.065892197066468
+      }
+    },
+    {
+      "check": "Reproduce r_squared: Development 2003-2020, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.0037081366384834613,
+        "archived": 0.0037081366359588
+      }
+    },
+    {
+      "check": "Unique archived row: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reproduce n_observations: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 32245,
+        "archived": 32245.0
+      }
+    },
+    {
+      "check": "Reproduce weight_sum: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 31328.709223389626,
+        "archived": 31328.709223389626
+      }
+    },
+    {
+      "check": "Reproduce rmse: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.3556822453324873,
+        "archived": 0.3556822453324689
+      }
+    },
+    {
+      "check": "Reproduce mae: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.2782580642316381,
+        "archived": 0.2782580642316197
+      }
+    },
+    {
+      "check": "Reproduce bias: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.03248184541496038,
+        "archived": 0.032481845414943
+      }
+    },
+    {
+      "check": "Reproduce correlation: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": -0.0506068267641388,
+        "archived": -0.050606826382115
+      }
+    },
+    {
+      "check": "Reproduce r_squared: Independent validation 2021-2025, All composites",
+      "passed": true,
+      "details": {
+        "reproduced": -0.008422113173253809,
+        "archived": -0.0084221131731496
+      }
+    },
+    {
+      "check": "Unique archived row: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reproduce n_observations: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 10400,
+        "archived": 10400.0
+      }
+    },
+    {
+      "check": "Reproduce weight_sum: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 10097.655806362629,
+        "archived": 10097.655806362627
+      }
+    },
+    {
+      "check": "Reproduce rmse: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.3698368403780927,
+        "archived": 0.3698368403780868
+      }
+    },
+    {
+      "check": "Reproduce mae: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.28316079665951605,
+        "archived": 0.2831607966595183
+      }
+    },
+    {
+      "check": "Reproduce bias: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": -0.03733998180116111,
+        "archived": -0.0373399818011832
+      }
+    },
+    {
+      "check": "Reproduce correlation: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": -0.14496877670620595,
+        "archived": -0.1449687766164721
+      }
+    },
+    {
+      "check": "Reproduce r_squared: Independent validation 2021-2025, MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": -0.010327397126549398,
+        "archived": -0.0103273971265176
+      }
+    },
+    {
+      "check": "Unique archived row: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reproduce n_observations: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 21845,
+        "archived": 21845.0
+      }
+    },
+    {
+      "check": "Reproduce weight_sum: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 21231.053417026997,
+        "archived": 21231.053417027
+      }
+    },
+    {
+      "check": "Reproduce rmse: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.34874867540866633,
+        "archived": 0.3487486754086416
+      }
+    },
+    {
+      "check": "Reproduce mae: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.2759262861707482,
+        "archived": 0.27592628617072
+      }
+    },
+    {
+      "check": "Reproduce bias: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.06568965499233574,
+        "archived": 0.0656896549923207
+      }
+    },
+    {
+      "check": "Reproduce correlation: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": 0.0046444436250280075,
+        "archived": 0.0046444441277524
+      }
+    },
+    {
+      "check": "Reproduce r_squared: Independent validation 2021-2025, Non-MHW composites",
+      "passed": true,
+      "details": {
+        "reproduced": -0.036782606821023744,
+        "archived": -0.0367826068208767
+      }
+    },
+    {
+      "check": "Cross-validation table contains 24 model-fold rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Cross-validation summary contains four models",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique model-fold combinations",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M0, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M0, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M0, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M0, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M1, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M1, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M1, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M1, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M2, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M2, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M2, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M2, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M3, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M3, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M3, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M3, fold 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M0, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M0, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M0, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M0, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M1, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M1, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M1, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M1, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M2, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M2, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M2, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M2, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M3, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M3, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M3, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M3, fold 2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M0, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M0, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M0, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M0, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M1, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M1, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M1, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M1, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M2, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M2, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M2, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M2, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M3, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M3, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M3, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M3, fold 3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M0, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M0, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M0, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M0, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M1, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M1, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M1, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M1, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M2, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M2, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M2, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M2, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M3, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M3, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M3, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M3, fold 4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M0, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M0, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M0, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M0, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M1, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M1, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M1, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M1, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M2, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M2, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M2, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M2, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M3, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M3, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M3, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M3, fold 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M0, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M0, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M0, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M0, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M1, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M1, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M1, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M1, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M2, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M2, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M2, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M2, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Unique archived CV row: M3, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Archived CV years: M3, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV observation count does not exceed eligible sample: M3, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fitted cell count does not exceed eligible cells: M3, fold 6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Full CV holdout accounting: M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fold totals match summary: M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Full CV holdout accounting: M1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fold totals match summary: M1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Full CV holdout accounting: M2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fold totals match summary: M2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Full CV holdout accounting: M3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "CV fold totals match summary: M3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Six completed folds: M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Mean fold RMSE reproduced: M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Fold RMSE standard error reproduced: M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Six completed folds: M1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Mean fold RMSE reproduced: M1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Fold RMSE standard error reproduced: M1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Six completed folds: M2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Mean fold RMSE reproduced: M2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Fold RMSE standard error reproduced: M2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Six completed folds: M3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Mean fold RMSE reproduced: M3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Fold RMSE standard error reproduced: M3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reconstructed one-SE selection is M0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Selection threshold agrees with archived NetCDF",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original file unchanged: archived_predictions",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original file unchanged: original_forcing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original file unchanged: original_parameters",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original file unchanged: original_performance",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original file unchanged: cross_validation_folds",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original file unchanged: cross_validation_summary",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Original file unchanged: reconstructed_baselines",
+      "passed": true,
+      "details": null
+    }
+  ]
+}

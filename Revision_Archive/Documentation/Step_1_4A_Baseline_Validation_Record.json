@@ -1,0 +1,90 @@
+{
+    "revision_step": "1.4A",
+    "reviewer": "Reviewer 1",
+    "major_comment": 6,
+    "development_period": "2003-2020",
+    "independent_period": "2021-2025",
+    "ecological_cells": 248,
+    "configurations": {
+        "B1": {
+            "description": "Original historical reference",
+            "harmonics": 1,
+            "training_observations": 124092
+        },
+        "B2": {
+            "description": "Three-harmonic historical reference",
+            "harmonics": 3,
+            "training_observations": 124092
+        },
+        "B3": {
+            "description": "One-harmonic MHW-excluded reference",
+            "harmonics": 1,
+            "training_observations": 99852
+        }
+    },
+    "seasonal_phase": "2*pi*(day_of_year - 0.5)/days_in_year",
+    "fitting_method": "Weighted least squares on log Chlorophyll-a",
+    "weighting": "Valid-overlap fraction",
+    "B1_reproduction": {
+        "maximum_absolute_baseline_difference": 5.90261095556599e-08,
+        "maximum_relative_baseline_difference": 5.9227230685337824e-08,
+        "maximum_training_rmse_difference": 2.066880522288983e-08,
+        "exact_original_B1_preserved": true
+    },
+    "common_evaluation_samples": {
+        "Development - all": 124092,
+        "Development - non-MHW": 99852,
+        "Development - MHW": 24240,
+        "Independent - all": 32245,
+        "Independent - non-MHW": 21845,
+        "Independent - MHW": 10400
+    },
+    "validation_checks": {
+        "original_B1_reproduced": true,
+        "original_B1_anomalies_reproduced": true,
+        "original_training_rmse_reproduced": true,
+        "all_744_cell_models_fitted": true,
+        "all_design_matrices_full_rank": true,
+        "all_cells_meet_minimum_observations": true,
+        "all_cells_meet_minimum_years": true,
+        "no_independent_observations_used_for_fitting": true,
+        "B3_contains_no_MHW_overlapping_training_observations": true,
+        "identical_anomaly_masks": true,
+        "one_B3_cell_missing_month_representation": true,
+        "B1_training_count_correct": true,
+        "B1_all_predictions_positive": true,
+        "B1_248_cells_retained": true,
+        "B2_training_count_correct": true,
+        "B2_all_predictions_positive": true,
+        "B2_248_cells_retained": true,
+        "B3_training_count_correct": true,
+        "B3_all_predictions_positive": true,
+        "B3_248_cells_retained": true
+    },
+    "composite_dates_preserved": true,
+    "saved_netcdf_verified": true,
+    "original_files_modified": false,
+    "ODE_models_refitted": false,
+    "event_indicators_recalculated": false,
+    "input_files": [
+        "/content/drive/MyDrive/Phuket_Similan_Data/Analysis_Data/chlorophyll_seasonal_baseline_anomalies_2003_2025.nc",
+        "/content/drive/MyDrive/Phuket_Similan_Data/Analysis_Data/ode_forcing_observations_2003_2025.nc",
+        "/content/drive/MyDrive/Phuket_Similan_Data/Harmonized_Data/phuket_similan_common_grid.nc",
+        "/content/drive/MyDrive/HAZADV_Revision/Documentation/Step_1_3_Diagnostic_Validation_Record.json"
+    ],
+    "output_netcdf": "/content/drive/MyDrive/HAZADV_Revision/Analysis_Data/Step_1_4A_Alternative_Chlorophyll_Baselines_2003_2025.nc",
+    "output_tables": [
+        "Step_1_4A_Baseline_Fit_Diagnostics.csv",
+        "Step_1_4A_Common_Sample_Performance.csv",
+        "Step_1_4A_Cell_Performance.csv",
+        "Step_1_4A_Depth_Performance.csv",
+        "Step_1_4A_Monthly_Residual_Comparison.csv",
+        "Step_1_4A_Monthly_Baseline_Differences.csv",
+        "Step_1_4A_Incomplete_Month_Cell_Diagnostics.csv"
+    ],
+    "output_figures": [
+        "Step_1_4A_Alternative_Seasonal_Baselines.png",
+        "Step_1_4A_Independent_Monthly_Residuals.png",
+        "Step_1_4A_Independent_Baseline_Performance.png"
+    ]
+}
