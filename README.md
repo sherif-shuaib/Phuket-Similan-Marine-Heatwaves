@@ -1,8 +1,8 @@
 # Phuket–Similan marine heatwaves
 
-Research code and archived revision outputs for **Satellite-derived indicators of chlorophyll-a response and recovery during marine heatwaves in the Phuket–Similan corridor, Andaman Sea** (Journal of Hazardous Materials Advances; manuscript HAZADV-D-26-02847R1).
+Research code and archived revision outputs for **Satellite-derived indicators of chlorophyll-a response and recovery during marine heatwaves in the Phuket–Similan corridor, Andaman Sea** (Journal of Hazardous Materials Advances).
 
-**Preparation status:** staging package, not yet approved for public release. The scientific analyses have not been rerun during repository preparation. The original input archive is not included in full; both historical ODE scripts are now included. Dependency versions, redistribution permissions and correspondence with the accepted manuscript require final verification.
+
 
 ## Contents
 
