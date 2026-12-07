@@ -20,4 +20,4 @@ Follow [execution guidance](Data_Documentation/EXECUTION.md) and [input inventor
 
 ## Citation and permissions
 
-Final bibliographic details, code license and dataset redistribution terms are pending confirmation. No license is implied by this staging package.
+Shuaib, S. E., & Riyapan, P. (2026). Satellite-derived indicators of chlorophyll-a response and recovery during marine heatwaves in the Phuket–Similan corridor, Andaman Sea. Journal of Hazardous Materials Advances, 101811.
